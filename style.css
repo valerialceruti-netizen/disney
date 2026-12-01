@@ -1,0 +1,350 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #020817;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* MENU LATERAL */
+
+.menu-lateral {
+    width: 115px;
+    height: 100vh;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: #030b1c;
+    border-right: 1px solid #12335b;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 25px;
+    gap: 20px;
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #00bfff;
+}
+
+.menu-lateral a {
+    width: 90%;
+    padding: 12px 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    color: #c7d6f2;
+    text-decoration: none;
+    font-size: 25px;
+
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.menu-lateral a small {
+    font-size: 12px;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.ativo {
+    color: #00c8ff;
+    background: #10294b;
+    box-shadow: 0 0 15px #0077ff;
+}
+
+.castelo {
+    margin-top: auto;
+    margin-bottom: 20px;
+    font-size: 35px;
+}
+
+/* CONTEÚDO */
+
+.pagina {
+    margin-left: 115px;
+    min-height: 100vh;
+}
+
+/* TOPO */
+
+.topo {
+    height: 80px;
+    padding: 15px 4%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: absolute;
+    top: 0;
+    left: 115px;
+    right: 0;
+
+    z-index: 10;
+}
+
+#pesquisa {
+    width: 350px;
+    padding: 15px 20px;
+
+    border-radius: 30px;
+    border: 1px solid #48628a;
+
+    background: rgba(5, 17, 40, 0.85);
+    color: white;
+
+    outline: none;
+}
+
+#pesquisa::placeholder {
+    color: #bdcce4;
+}
+
+.perfil {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00aaff, #754cff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* BANNER */
+
+.banner {
+    height: 540px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 5%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #020817 0%,
+            rgba(2, 8, 23, 0.88) 28%,
+            rgba(2, 8, 23, 0.15) 100%
+        ),
+        url("https://image.tmdb.org/t/p/original/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-texto {
+    max-width: 540px;
+    padding-top: 55px;
+}
+
+.etiqueta {
+    color: #00c8ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.banner h2 {
+    font-size: 85px;
+    color: #29c5ff;
+
+    text-shadow: 0 0 25px #008cff;
+
+    margin: 18px 0;
+}
+
+.banner h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #d5e3fa;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* BOTÕES */
+
+.botoes {
+    display: flex;
+    gap: 15px;
+}
+
+.botoes button {
+    padding: 15px 25px;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.assistir {
+    background: white;
+    color: #071226;
+    border: none;
+}
+
+.adicionar {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.botoes button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px #00aaff;
+}
+
+/* FILEIRAS */
+
+.fileira {
+    margin: 25px 3% 35px;
+}
+
+.fileira h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.filmes {
+    display: flex;
+    gap: 16px;
+
+    overflow-x: auto;
+    padding: 5px 3px 18px;
+
+    scroll-behavior: smooth;
+}
+
+.filmes::-webkit-scrollbar {
+    height: 5px;
+}
+
+.filmes::-webkit-scrollbar-thumb {
+    background: #087cc5;
+    border-radius: 10px;
+}
+
+/* CARDS */
+
+.filme {
+    min-width: 230px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filme:hover {
+    transform: scale(1.06);
+}
+
+.filme img {
+    width: 230px;
+    height: 135px;
+
+    object-fit: cover;
+    border-radius: 10px;
+
+    border: 1px solid #193b67;
+}
+
+.filme h3 {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8194b5;
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+
+    .menu-lateral {
+        width: 65px;
+    }
+
+    .menu-lateral a small {
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .pagina {
+        margin-left: 65px;
+    }
+
+    .topo {
+        left: 65px;
+    }
+
+    #pesquisa {
+        width: 75%;
+    }
+
+    .banner {
+        height: 430px;
+        background-position: center;
+    }
+
+    .banner h2 {
+        font-size: 55px;
+    }
+
+    .banner h3 {
+        font-size: 18px;
+    }
+
+    .banner p {
+        font-size: 14px;
+    }
+
+    .filme {
+        min-width: 165px;
+    }
+
+    .filme img {
+        width: 165px;
+        height: 105px;
+    }
+
+}
