@@ -1,93 +1,175 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<html lang="pt-BR">
+    <title>Avatar | Catálogo</title>
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-```
-<title>Disney+ | Catálogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
-```
+    <link rel="stylesheet" href="style.css">
+</head>
 
-\</head>
+<body>
 
-\<body>
+    <header class="topbar">
 
-```
-<aside class="menu-lateral">
+        <a class="brand" href="#inicio">AVATAR</a>
 
-    <h1 class="logo">Disney<span>+</span></h1>
+        <nav class="nav">
+            <a class="active" href="#inicio">Início</a>
+            <a href="#filmes">Filmes</a>
+            <a href="#series">Séries</a>
+            <a href="#minha-lista">Minha Lista</a>
+        </nav>
 
-    <a class="ativo" href="#inicio">⌂<small>Início</small></a>
-    <a href="#catalogo">▣<small>Filmes</small></a>
-    <a href="#catalogo">▣<small>Séries</small></a>
-    <a href="#minha-lista">☆<small>Minha Lista</small></a>
-    <a href="#configuracoes">⚙<small>Configurações</small></a>
+        <div class="right-tools">
 
-    <div class="castelo">🏰</div>
+            <label class="search">
+                <span>⌕</span>
 
-</aside>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Pesquisar filmes, séries..."
+                >
+            </label>
 
-<div class="pagina">
-
-    <header class="topo">
-
-        <input
-            type="text"
-            id="pesquisa"
-            placeholder="⌕  Pesquisar filmes, séries..."
-        >
-
-        <div class="perfil">M</div>
-
-    </header>
-
-    <section class="banner" id="inicio">
-
-        <div class="banner-texto">
-
-            <span class="etiqueta">★ DESTAQUE DA SEMANA</span>
-
-            <h2>AVATAR</h2>
-
-            <h3>Entre em um mundo além da imaginação.</h3>
-
-            <p>
-                Descubra Pandora, uma jornada épica
-                de aventura, coragem e conexão.
-            </p>
-
-            <div class="botoes">
-
-                <button class="assistir">
-                    ▶ Assistir agora
-                </button>
-
-                <button class="adicionar" id="botao-lista">
-                    + Minha Lista
-                </button>
-
-            </div>
+            <button class="profile">M</button>
 
         </div>
 
-    </section>
+        <button class="menu-toggle" id="menuToggle">☰</button>
 
-    <main id="catalogo">
+    </header>
 
-        <div id="fileiras"></div>
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-bg"></div>
+            <div class="hero-shade"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span>★</span> DESTAQUE DA SEMANA
+                </div>
+
+                <h1>AVATAR</h1>
+
+                <h2>
+                    Explore Pandora. Descubra um<br>
+                    mundo extraordinário.
+                </h2>
+
+                <p>
+                    Uma jornada entre natureza, aventura e conexão.
+                </p>
+
+                <div class="actions">
+
+                    <button class="primary" id="watchBtn">
+                        ▶ Assistir agora
+                    </button>
+
+                    <button class="secondary" id="listBtn">
+                        ＋ Minha Lista
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="catalog" id="filmes">
+
+            <div class="row-heading">
+
+                <h2>Filmes em destaque</h2>
+
+                <span>
+                    Explore o catálogo <span class="arrow">›</span>
+                </span>
+
+            </div>
+
+            <div class="movie-row" id="movieRow">
+
+                <article class="movie-card" data-title="Avatar">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg"
+                        alt="Avatar"
+                    >
+
+                    <div class="movie-title">Avatar</div>
+
+                </article>
+
+
+                <article class="movie-card" data-title="Moana">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hVoYEDa.jpg"
+                        alt="Moana"
+                    >
+
+                    <div class="movie-title">Moana</div>
+
+                </article>
+
+
+                <article class="movie-card" data-title="Frozen">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg"
+                        alt="Frozen"
+                    >
+
+                    <div class="movie-title">Frozen</div>
+
+                </article>
+
+
+                <article class="movie-card" data-title="Encanto">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg"
+                        alt="Encanto"
+                    >
+
+                    <div class="movie-title">Encanto</div>
+
+                </article>
+
+
+                <article class="movie-card" data-title="Toy Story">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"
+                        alt="Toy Story"
+                    >
+
+                    <div class="movie-title">Toy Story</div>
+
+                </article>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <footer>
-        Projeto escolar de Desenvolvimento Web.
-    </footer>
 
-</div>
+    <script src="script.js"></script>
 
-<script src="script.js"></script>
-```
-
-\</body>
-\</html>
+</body>
+</html>
