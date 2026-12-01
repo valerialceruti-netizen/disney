@@ -3,170 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePlay | Filmes e Séries</title>
 
-    <title>Avatar | Catálogo</title>
+    <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <header class="topbar">
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
 
-        <a class="brand" href="#inicio">AVATAR</a>
-
-        <nav class="nav">
-            <a class="active" href="#inicio">Início</a>
-            <a href="#filmes">Filmes</a>
-            <a href="#series">Séries</a>
-            <a href="#minha-lista">Minha Lista</a>
-        </nav>
-
-        <div class="right-tools">
-
-            <label class="search">
-                <span>⌕</span>
-
-                <input
-                    id="searchInput"
-                    type="search"
-                    placeholder="Pesquisar filmes, séries..."
-                >
-            </label>
-
-            <button class="profile">M</button>
-
+        <div class="logo">
+            <span>C</span>
+            <span class="logo-text">CINEPLAY</span>
         </div>
 
-        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav class="side-menu">
 
-    </header>
+            <a href="#inicio" class="menu-item active" data-section="inicio">
+                <span class="menu-icon">⌂</span>
+                <span>Início</span>
+            </a>
+
+            <a href="#filmes" class="menu-item" data-section="filmes">
+                <span class="menu-icon">▣</span>
+                <span>Filmes</span>
+            </a>
+
+            <a href="#series" class="menu-item" data-section="series">
+                <span class="menu-icon">▤</span>
+                <span>Séries</span>
+            </a>
+
+            <a href="#originais" class="menu-item" data-section="originais">
+                <span class="menu-icon">✦</span>
+                <span>Originais</span>
+            </a>
+
+            <a href="#minha-lista" class="menu-item" data-section="minha-lista">
+                <span class="menu-icon">＋</span>
+                <span>Minha lista</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="avatar">V</div>
+                <span>Meu perfil</span>
+            </div>
+        </div>
+
+    </aside>
 
 
-    <main>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content" id="inicio">
 
-        <section class="hero" id="inicio">
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
 
-            <div class="hero-bg"></div>
-            <div class="hero-shade"></div>
+            <div class="mobile-logo">
+                CINEPLAY
+            </div>
+
+            <div class="topbar-left">
+                <span class="welcome-text">Seu próximo filme está aqui.</span>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Buscar filmes e séries..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="avatar top-avatar">V</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BANNER PRINCIPAL -->
+        <section class="hero" id="hero">
+
+            <div class="hero-background"></div>
 
             <div class="hero-content">
 
-                <div class="eyebrow">
-                    <span>★</span> DESTAQUE DA SEMANA
+                <div class="hero-tag">
+                    <span class="tag-star">✦</span>
+                    DESTAQUE
                 </div>
 
-                <h1>AVATAR</h1>
+                <div class="hero-logo">
+                    AVATAR
+                </div>
 
-                <h2>
-                    Explore Pandora. Descubra um<br>
-                    mundo extraordinário.
-                </h2>
+                <div class="hero-subtitle">
+                    O CAMINHO DA ÁGUA
+                </div>
 
-                <p>
-                    Uma jornada entre natureza, aventura e conexão.
+                <div class="hero-meta">
+                    <span>2022</span>
+                    <span class="meta-divider">•</span>
+                    <span>3h 12min</span>
+                    <span class="meta-divider">•</span>
+                    <span>Fantasia</span>
+                    <span class="meta-divider">•</span>
+                    <span>12+</span>
+                </div>
+
+                <p class="hero-description">
+                    Jake Sully e Neytiri formam uma família e fazem de tudo
+                    para permanecer juntos. Quando uma antiga ameaça retorna,
+                    eles precisam enfrentar novos desafios e proteger Pandora.
                 </p>
 
-                <div class="actions">
+                <div class="hero-buttons">
 
-                    <button class="primary" id="watchBtn">
-                        ▶ Assistir agora
+                    <button class="button-primary" id="watchHero">
+                        <span>▶</span>
+                        ASSISTIR
                     </button>
 
-                    <button class="secondary" id="listBtn">
-                        ＋ Minha Lista
+                    <button class="button-secondary" id="infoHero">
+                        <span>ⓘ</span>
+                        MAIS INFORMAÇÕES
+                    </button>
+
+                    <button class="hero-add" id="addHero" title="Adicionar à minha lista">
+                        ＋
                     </button>
 
                 </div>
 
             </div>
 
+            <div class="hero-bottom-gradient"></div>
+
         </section>
 
 
-        <section class="catalog" id="filmes">
+        <!-- CATÁLOGO -->
+        <section class="catalog" id="catalog">
 
-            <div class="row-heading">
+            <div id="movieRows">
 
-                <h2>Filmes em destaque</h2>
-
-                <span>
-                    Explore o catálogo <span class="arrow">›</span>
-                </span>
+                <!-- FILEIRAS CRIADAS PELO JAVASCRIPT -->
 
             </div>
 
-            <div class="movie-row" id="movieRow">
+            <!-- MINHA LISTA -->
+            <section class="movie-section saved-section" id="minha-lista">
 
-                <article class="movie-card" data-title="Avatar">
+                <div class="section-header">
 
-                    <img
-                        src="https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg"
-                        alt="Avatar"
-                    >
+                    <h2>Minha lista</h2>
 
-                    <div class="movie-title">Avatar</div>
+                    <span class="section-subtitle">
+                        Seus favoritos
+                    </span>
 
-                </article>
+                </div>
 
+                <div class="movie-track" id="savedTrack">
 
-                <article class="movie-card" data-title="Moana">
+                </div>
 
-                    <img
-                        src="https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hVoYEDa.jpg"
-                        alt="Moana"
-                    >
+                <p class="empty-list" id="emptyList">
+                    Você ainda não adicionou nenhum filme à sua lista.
+                </p>
 
-                    <div class="movie-title">Moana</div>
+            </section>
 
-                </article>
-
-
-                <article class="movie-card" data-title="Frozen">
-
-                    <img
-                        src="https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg"
-                        alt="Frozen"
-                    >
-
-                    <div class="movie-title">Frozen</div>
-
-                </article>
-
-
-                <article class="movie-card" data-title="Encanto">
-
-                    <img
-                        src="https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg"
-                        alt="Encanto"
-                    >
-
-                    <div class="movie-title">Encanto</div>
-
-                </article>
-
-
-                <article class="movie-card" data-title="Toy Story">
-
-                    <img
-                        src="https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"
-                        alt="Toy Story"
-                    >
-
-                    <div class="movie-title">Toy Story</div>
-
-                </article>
-
+            <div class="search-empty" id="searchEmpty">
+                <span>⌕</span>
+                <h2>Nenhum título encontrado</h2>
+                <p>Tente pesquisar por outro filme ou série.</p>
             </div>
 
         </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="footer">
+            <div class="footer-logo">CINEPLAY</div>
+            <p>Seu universo de filmes e séries.</p>
+            <span>Projeto de streaming • 2026</span>
+        </footer>
 
     </main>
+
+
+    <!-- JANELA DE INFORMAÇÕES -->
+    <div class="modal" id="movieModal">
+
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="closeModal">
+                ×
+            </button>
+
+            <div class="modal-image" id="modalImage"></div>
+
+            <div class="modal-info">
+
+                <div class="modal-title" id="modalTitle"></div>
+
+                <div class="modal-meta" id="modalMeta"></div>
+
+                <p id="modalDescription"></p>
+
+                <div class="modal-buttons">
+
+                    <button class="button-primary" id="modalWatch">
+                        ▶ ASSISTIR
+                    </button>
+
+                    <button class="button-secondary" id="modalSave">
+                        ＋ MINHA LISTA
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     <script src="script.js"></script>
