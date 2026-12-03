@@ -179,62 +179,72 @@ header {
 }
 
 /* ========================================
-   BANNER PRINCIPAL
+   BANNER PRINCIPAL — HOMEM-ARANHA
 ======================================== */
 
 .hero {
     position: relative;
-    min-height: 480px;
+    min-height: 520px;
     display: flex;
     align-items: center;
     padding: 65px 7%;
     overflow: hidden;
+
     background:
-        linear-gradient(90deg, rgba(8, 11, 24, 0.98) 0%, rgba(8, 11, 24, 0.75) 43%, rgba(8, 11, 24, 0.08) 100%),
-        linear-gradient(0deg, var(--background) 0%, transparent 35%),
-        url("https://image.tmdb.org/t/p/original/1Rr5SrvHxMXHu5RjKpaMba8VTzi.jpg") center 35% / cover no-repeat;
+        linear-gradient(
+            90deg,
+            rgba(5, 8, 20, 0.92) 0%,
+            rgba(5, 8, 20, 0.55) 48%,
+            rgba(5, 8, 20, 0.05) 100%
+        ),
+        linear-gradient(
+            0deg,
+            var(--background) 0%,
+            transparent 35%
+        ),
+        url("https://image.tmdb.org/t/p/original/1Rr5SrvHxMXHu5RjKpaMba8VTzi.jpg")
+        center 35% / cover no-repeat;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 520px;
+    max-width: 550px;
 }
 
+/* Remove a etiqueta acima do título */
 .hero-tag {
-    display: inline-block;
-    margin-bottom: 18px;
-    padding: 7px 13px;
-    color: #fff;
-    background: rgba(119, 101, 255, 0.25);
-    border: 1px solid rgba(169, 157, 255, 0.45);
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    display: none;
 }
 
+/* TÍTULO */
 .hero h1 {
-    margin-bottom: 15px;
+    margin-bottom: 18px;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(42px, 6vw, 72px);
+    font-size: clamp(48px, 7vw, 82px);
     line-height: 0.98;
     font-weight: 800;
+    letter-spacing: -2px;
+    color: #ffffff;
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(230, 36, 41, 0.35);
 }
 
+/* DESCRIÇÃO */
 .hero p {
     max-width: 470px;
-    margin-bottom: 25px;
-    color: #d0d2df;
-    font-size: 15px;
+    margin-bottom: 27px;
+    color: #f1f1f5;
+    font-size: 16px;
     line-height: 1.7;
 }
 
+/* BOTÕES */
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
 }
 
 .btn-primary,
@@ -243,33 +253,37 @@ header {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    min-height: 45px;
-    padding: 0 22px;
-    border: 0;
+    min-height: 48px;
+    padding: 0 25px;
     border-radius: 8px;
     font-weight: 800;
-    transition: 0.2s ease;
+    transition: 0.25s ease;
 }
 
 .btn-primary {
     color: #fff;
-    background: var(--primary);
+    background: #e62429;
+    border: 1px solid #ff4146;
+    box-shadow: 0 4px 18px rgba(230, 36, 41, 0.35);
 }
 
 .btn-primary:hover {
-    background: #6551f0;
-    transform: translateY(-2px);
+    background: #b8141b;
+    transform: translateY(-3px);
 }
 
 .btn-secondary {
     color: #fff;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 55, 110, 0.8);
+    border: 1px solid rgba(100, 160, 255, 0.6);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.23);
+    background: #174a91;
+    transform: translateY(-3px);
 }
+
+ 
 
 /* ========================================
    CONTEÚDO E TÍTULOS

@@ -90,7 +90,7 @@ const movies = [
         category: "Comédia",
         studio: "Pixar",
         symbol: "🐀",
-        poster: "https://www.impawards.com/2007/posters/ratatouille.jpg",
+        poster:https://images.squarespace-cdn.com/content/v1/51cdafc4e4b09eb676a64e68/1470687893595-ZNM09S43VNOSBDWWRSDW/08_rat.jpg
         description: "Remy é um ratinho que sonha em se tornar um grande chef de cozinha."
     },
     {
@@ -150,7 +150,7 @@ const movies = [
         category: "Aventura",
         studio: "Pixar",
         symbol: "🎈",
-        poster: "https://www.impawards.com/2009/posters/up.jpg",
+        poster: "https://cinemagia.files.wordpress.com/2009/08/up-altas-aventuras-poster.jpg
         description: "Carl e Russell embarcam em uma viagem extraordinária em uma casa cheia de balões."
     },
     {
