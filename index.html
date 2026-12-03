@@ -1,254 +1,170 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CinePlay | Filmes e Séries</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CINEORA — explore um catálogo de filmes.">
+  <title>CINEORA | Catálogo de filmes</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- MENU LATERAL -->
-    <aside class="sidebar">
-
-        <div class="logo">
-            <span>C</span>
-            <span class="logo-text">CINEPLAY</span>
-        </div>
-
-        <nav class="side-menu">
-
-            <a href="#inicio" class="menu-item active" data-section="inicio">
-                <span class="menu-icon">⌂</span>
-                <span>Início</span>
-            </a>
-
-            <a href="#filmes" class="menu-item" data-section="filmes">
-                <span class="menu-icon">▣</span>
-                <span>Filmes</span>
-            </a>
-
-            <a href="#series" class="menu-item" data-section="series">
-                <span class="menu-icon">▤</span>
-                <span>Séries</span>
-            </a>
-
-            <a href="#originais" class="menu-item" data-section="originais">
-                <span class="menu-icon">✦</span>
-                <span>Originais</span>
-            </a>
-
-            <a href="#minha-lista" class="menu-item" data-section="minha-lista">
-                <span class="menu-icon">＋</span>
-                <span>Minha lista</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="profile-mini">
-                <div class="avatar">V</div>
-                <span>Meu perfil</span>
-            </div>
-        </div>
-
-    </aside>
-
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="main-content" id="inicio">
-
-        <!-- BARRA SUPERIOR -->
-        <header class="topbar">
-
-            <div class="mobile-logo">
-                CINEPLAY
-            </div>
-
-            <div class="topbar-left">
-                <span class="welcome-text">Seu próximo filme está aqui.</span>
-            </div>
-
-            <div class="topbar-right">
-
-                <div class="search-box">
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Buscar filmes e séries..."
-                        autocomplete="off"
-                    >
-                </div>
-
-                <div class="avatar top-avatar">V</div>
-
-            </div>
-
-        </header>
-
-
-        <!-- BANNER PRINCIPAL -->
-        <section class="hero" id="hero">
-
-            <div class="hero-background"></div>
-
-            <div class="hero-content">
-
-                <div class="hero-tag">
-                    <span class="tag-star">✦</span>
-                    DESTAQUE
-                </div>
-
-                <div class="hero-logo">
-                    AVATAR
-                </div>
-
-                <div class="hero-subtitle">
-                    O CAMINHO DA ÁGUA
-                </div>
-
-                <div class="hero-meta">
-                    <span>2022</span>
-                    <span class="meta-divider">•</span>
-                    <span>3h 12min</span>
-                    <span class="meta-divider">•</span>
-                    <span>Fantasia</span>
-                    <span class="meta-divider">•</span>
-                    <span>12+</span>
-                </div>
-
-                <p class="hero-description">
-                    Jake Sully e Neytiri formam uma família e fazem de tudo
-                    para permanecer juntos. Quando uma antiga ameaça retorna,
-                    eles precisam enfrentar novos desafios e proteger Pandora.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <button class="button-primary" id="watchHero">
-                        <span>▶</span>
-                        ASSISTIR
-                    </button>
-
-                    <button class="button-secondary" id="infoHero">
-                        <span>ⓘ</span>
-                        MAIS INFORMAÇÕES
-                    </button>
-
-                    <button class="hero-add" id="addHero" title="Adicionar à minha lista">
-                        ＋
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="hero-bottom-gradient"></div>
-
-        </section>
-
-
-        <!-- CATÁLOGO -->
-        <section class="catalog" id="catalog">
-
-            <div id="movieRows">
-
-                <!-- FILEIRAS CRIADAS PELO JAVASCRIPT -->
-
-            </div>
-
-            <!-- MINHA LISTA -->
-            <section class="movie-section saved-section" id="minha-lista">
-
-                <div class="section-header">
-
-                    <h2>Minha lista</h2>
-
-                    <span class="section-subtitle">
-                        Seus favoritos
-                    </span>
-
-                </div>
-
-                <div class="movie-track" id="savedTrack">
-
-                </div>
-
-                <p class="empty-list" id="emptyList">
-                    Você ainda não adicionou nenhum filme à sua lista.
-                </p>
-
-            </section>
-
-            <div class="search-empty" id="searchEmpty">
-                <span>⌕</span>
-                <h2>Nenhum título encontrado</h2>
-                <p>Tente pesquisar por outro filme ou série.</p>
-            </div>
-
-        </section>
-
-
-        <!-- RODAPÉ -->
-        <footer class="footer">
-            <div class="footer-logo">CINEPLAY</div>
-            <p>Seu universo de filmes e séries.</p>
-            <span>Projeto de streaming • 2026</span>
-        </footer>
-
-    </main>
-
-
-    <!-- JANELA DE INFORMAÇÕES -->
-    <div class="modal" id="movieModal">
-
-        <div class="modal-overlay" id="modalOverlay"></div>
-
-        <div class="modal-content">
-
-            <button class="modal-close" id="closeModal">
-                ×
-            </button>
-
-            <div class="modal-image" id="modalImage"></div>
-
-            <div class="modal-info">
-
-                <div class="modal-title" id="modalTitle"></div>
-
-                <div class="modal-meta" id="modalMeta"></div>
-
-                <p id="modalDescription"></p>
-
-                <div class="modal-buttons">
-
-                    <button class="button-primary" id="modalWatch">
-                        ▶ ASSISTIR
-                    </button>
-
-                    <button class="button-secondary" id="modalSave">
-                        ＋ MINHA LISTA
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
+<header class="topbar">
+  <a class="brand" href="#" aria-label="CINEORA página inicial">
+    <span class="brand-mark">▶</span>
+    <span>CINE<span>ORA</span></span>
+  </a>
+
+  <nav class="main-nav" aria-label="Navegação principal">
+    <a class="nav-link active" href="#inicio">Início</a>
+    <a class="nav-link" href="#catalogo">Filmes</a>
+    <a class="nav-link" href="#categorias">Categorias</a>
+    <button class="nav-link" id="showFavorites" type="button">
+      Minha lista <span class="favorite-count" id="favoriteCount">0</span>
+    </button>
+  </nav>
+
+  <form class="search-box" id="searchForm" role="search">
+    <span aria-hidden="true">⌕</span>
+    <label class="sr-only" for="searchInput">Pesquisar filmes</label>
+    <input id="searchInput" type="search" placeholder="Pesquisar filmes..." autocomplete="off">
+    <button type="button" id="clearSearch" aria-label="Limpar pesquisa" hidden>×</button>
+  </form>
+
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+</header>
+
+<main id="inicio">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-content">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        DESTAQUE DA SEMANA
+      </span>
+
+      <p class="hero-kicker">UMA AVENTURA EXTRAORDINÁRIA</p>
+
+      <h1 id="heroTitle">O Reino<br><em>Encantado</em></h1>
+
+      <p class="hero-description">
+        Quando a última estrela desaparecer, uma jovem precisará encontrar
+        a magia que ainda existe no mundo.
+      </p>
+
+      <div class="hero-meta">
+        <span>2026</span><i></i>
+        <span>Fantasia</span><i></i>
+        <span>2h 08min</span><i></i>
+        <span class="rating">★ 9,2</span>
+      </div>
+
+      <div class="hero-actions">
+        <button class="primary-btn" id="heroWatch" type="button">
+          <span>▶</span> Assistir agora
+        </button>
+        <button class="round-btn" id="heroInfo" type="button" aria-label="Mais informações">＋</button>
+      </div>
     </div>
 
+    <div class="hero-shade"></div>
+    <div class="hero-art" role="img" aria-label="Castelo fantástico iluminado sob uma lua brilhante"></div>
 
-    <script src="script.js"></script>
+    <div class="hero-pagination">
+      <span class="current"></span><span></span><span></span><span></span>
+    </div>
+  </section>
+
+  <section class="category-section" id="categorias" aria-labelledby="categoryTitle">
+    <div class="section-heading compact-heading">
+      <div>
+        <p class="section-kicker">ENCONTRE SUA PRÓXIMA HISTÓRIA</p>
+        <h2 id="categoryTitle">Explore por categoria</h2>
+      </div>
+    </div>
+
+    <div class="category-chips" id="categoryFilters">
+      <button class="chip selected" data-category="Todos" type="button">Todos</button>
+      <button class="chip" data-category="Aventura" type="button">Aventura</button>
+      <button class="chip" data-category="Fantasia" type="button">Fantasia</button>
+      <button class="chip" data-category="Ação" type="button">Ação</button>
+      <button class="chip" data-category="Romance" type="button">Romance</button>
+      <button class="chip" data-category="Ficção científica" type="button">Ficção científica</button>
+      <button class="chip" data-category="Animação" type="button">Animação</button>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">ESCOLHAS PARA VOCÊ</p>
+        <h2 id="catalogTitle">Filmes em alta <span>↗</span></h2>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <span>⌕</span>
+      <h3>Nenhum filme encontrado</h3>
+      <p>Tente outro nome ou escolha uma categoria diferente.</p>
+      <button class="text-btn" id="resetFilters" type="button">Limpar filtros</button>
+    </div>
+  </section>
+
+  <section class="catalog-section favorites-section" id="favoritesSection" hidden aria-labelledby="favoritesTitle">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">GUARDADOS POR VOCÊ</p>
+        <h2 id="favoritesTitle">Minha lista <span>♡</span></h2>
+      </div>
+    </div>
+
+    <div class="movie-grid" id="favoritesGrid"></div>
+    <p class="favorites-empty" id="favoritesEmpty">
+      Sua lista está vazia. Toque no coração de um filme para guardá-lo aqui.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a class="brand footer-brand" href="#inicio">
+    <span class="brand-mark">▶</span>
+    <span>CINE<span>ORA</span></span>
+  </a>
+  <p>Um universo de histórias espera por você.</p>
+  <small>Projeto escolar de Desenvolvimento Web • 2026</small>
+</footer>
+
+<dialog class="movie-dialog" id="movieDialog" aria-labelledby="dialogTitle">
+  <button class="dialog-close" id="closeDialog" type="button" aria-label="Fechar">×</button>
+
+  <div class="dialog-art" id="dialogArt"></div>
+
+  <div class="dialog-content">
+    <p class="section-kicker" id="dialogCategory">FILME</p>
+    <h2 id="dialogTitle"></h2>
+    <div class="dialog-meta" id="dialogMeta"></div>
+    <p id="dialogDescription"></p>
+
+    <button class="primary-btn dialog-action" id="dialogFavorite" type="button">
+      ♡ Adicionar à minha lista
+    </button>
+
+    <p class="demo-note">
+      Prévia demonstrativa para fins escolares. Nenhum filme é reproduzido neste catálogo.
+    </p>
+  </div>
+</dialog>
 
 </body>
 </html>

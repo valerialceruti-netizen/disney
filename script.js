@@ -1,391 +1,486 @@
-const catalog = [
+// CINEORA — Catálogo de filmes
 
-    {
-        section: "disney",
-        title: "Filmes Disney",
-        items: [
-            {
-                id: "lionking",
-                title: "O Rei Leão",
-                year: "1994",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
-                description: "Simba vive uma jornada de coragem, amizade e descobertas."
-            },
-            {
-                id: "frozen",
-                title: "Frozen",
-                year: "2013",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg",
-                description: "Anna embarca em uma aventura para encontrar Elsa."
-            },
-            {
-                id: "moana",
-                title: "Moana",
-                year: "2016",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hVoYEDa.jpg",
-                description: "Uma jovem atravessa o oceano em busca de seu destino."
-            },
-            {
-                id: "encanto",
-                title: "Encanto",
-                year: "2021",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg",
-                description: "Mirabel tenta salvar a magia de sua família."
-            },
-            {
-                id: "aladdin",
-                title: "Aladdin",
-                year: "2019",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/3iYQTLG7E2E7jwsnWUH5lGgG7k.jpg",
-                description: "Um jovem encontra uma lâmpada mágica."
-            },
-            {
-                id: "mulan",
-                title: "Mulan",
-                year: "2020",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/aKx1ARwG55bZ2fY6g0j9.jpg",
-                description: "Uma jovem luta para proteger sua família e seu país."
-            },
-            {
-                id: "littlemermaid",
-                title: "A Pequena Sereia",
-                year: "2023",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/ym1dxyOk4jfc6v5r4oY4q4d5b3.jpg",
-                description: "Ariel sonha em conhecer o mundo além do oceano."
-            },
-            {
-                id: "beauty",
-                title: "A Bela e a Fera",
-                year: "2017",
-                type: "Filme",
-                genre: "Romance",
-                image: "https://image.tmdb.org/t/p/w500/7p9e0Z2Jx6Z4f8N8g8G4f5.jpg",
-                description: "Uma história sobre amor e a beleza interior."
-            },
-            {
-                id: "cinderella",
-                title: "Cinderela",
-                year: "2015",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/2i0JH5WqYFqM9kQ1G0j4.jpg",
-                description: "Uma jovem encontra esperança em meio às dificuldades."
-            },
-            {
-                id: "zootopia",
-                title: "Zootopia",
-                year: "2016",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsF2s0l5.jpg",
-                description: "Uma coelha policial investiga um mistério na cidade."
-            }
-        ]
-    },
-
-    {
-        section: "pixar",
-        title: "Pixar",
-        items: [
-            {
-                id: "toystory",
-                title: "Toy Story",
-                year: "1995",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
-                description: "Os brinquedos vivem aventuras quando seus donos não estão por perto."
-            },
-            {
-                id: "wall-e",
-                title: "WALL-E",
-                year: "2008",
-                type: "Filme",
-                genre: "Ficção científica",
-                image: "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
-                description: "Um pequeno robô descobre uma missão que pode mudar o futuro."
-            },
-            {
-                id: "nemo",
-                title: "Procurando Nemo",
-                year: "2003",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
-                description: "Marlin atravessa o oceano em busca de seu filho."
-            },
-            {
-                id: "ratatouille",
-                title: "Ratatouille",
-                year: "2007",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg",
-                description: "Um ratinho sonha em se tornar um grande chef."
-            },
-            {
-                id: "monsters",
-                title: "Monstros S.A.",
-                year: "2001",
-                type: "Filme",
-                genre: "Comédia",
-                image: "https://image.tmdb.org/t/p/w500/sgheSKxZkttIe8ONsf2sWXPgip3.jpg",
-                description: "Sulley e Mike vivem uma aventura inesperada."
-            },
-            {
-                id: "incredibles",
-                title: "Os Incríveis",
-                year: "2004",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/2LqaLgk4Z226KkgPJuiOQ58wvrm.jpg",
-                description: "Uma família de super-heróis precisa voltar à ação."
-            },
-            {
-                id: "insideout",
-                title: "Divertida Mente",
-                year: "2015",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
-                description: "As emoções de Riley vivem uma grande aventura."
-            },
-            {
-                id: "insideout2",
-                title: "Divertida Mente 2",
-                year: "2024",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/9h2KgGXSmWigntKiQ4Fi6TN1H0s.jpg",
-                description: "Novas emoções chegam à mente de Riley."
-            },
-            {
-                id: "up",
-                title: "Up: Altas Aventuras",
-                year: "2009",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/9oW6Z6d9d8d5d7d7.jpg",
-                description: "Uma casa voadora leva seus moradores a uma aventura inesquecível."
-            },
-            {
-                id: "luca",
-                title: "Luca",
-                year: "2021",
-                type: "Filme",
-                genre: "Animação",
-                image: "https://image.tmdb.org/t/p/w500/8tABCBpzu3mZbzMB3sRzMEHEvJi.jpg",
-                description: "Uma amizade transforma um verão na Riviera Italiana."
-            }
-        ]
-    },
-
-    {
-        section: "marvel",
-        title: "Marvel",
-        items: [
-            {
-                id: "ironman",
-                title: "Homem de Ferro",
-                year: "2008",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
-                description: "Tony Stark transforma sua vida e se torna um herói."
-            },
-            {
-                id: "avengers",
-                title: "Vingadores",
-                year: "2012",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
-                description: "Heróis se unem para proteger o mundo."
-            },
-            {
-                id: "blackpanther",
-                title: "Pantera Negra",
-                year: "2018",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
-                description: "T'Challa retorna a Wakanda para assumir seu destino."
-            },
-            {
-                id: "spiderman",
-                title: "Homem-Aranha",
-                year: "2021",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
-                description: "Peter Parker enfrenta uma aventura que muda sua vida."
-            },
-            {
-                id: "guardians",
-                title: "Guardiões da Galáxia",
-                year: "2014",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
-                description: "Um grupo improvável protege a galáxia."
-            },
-            {
-                id: "doctorstrange",
-                title: "Doutor Estranho",
-                year: "2016",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/xf8PbyQcR5ucXErbR6nKz1.jpg",
-                description: "Um médico descobre um mundo de magia."
-            },
-            {
-                id: "thor",
-                title: "Thor",
-                year: "2011",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/prSfAi1xI7A5f7k7k7k7.jpg",
-                description: "O príncipe de Asgard aprende sobre responsabilidade."
-            },
-            {
-                id: "endgame",
-                title: "Vingadores: Ultimato",
-                year: "2019",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
-                description: "Os heróis enfrentam uma missão decisiva."
-            },
-            {
-                id: "captainamerica",
-                title: "Capitão América",
-                year: "2011",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/3i2g4d5f6g7h8j9k0.jpg",
-                description: "Um jovem se transforma em símbolo de coragem."
-            },
-            {
-                id: "captainmarvel",
-                title: "Capitã Marvel",
-                year: "2019",
-                type: "Filme",
-                genre: "Ação",
-                image: "https://image.tmdb.org/t/p/w500/AtsgWhDnHTq68L0lLs1D8w9.jpg",
-                description: "Uma heroína descobre a força de seus poderes."
-            }
-        ]
-    },
-
-    {
-        section: "adventure",
-        title: "Aventura e fantasia",
-        items: [
-            {
-                id: "pirates",
-                title: "Piratas do Caribe",
-                year: "2003",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
-                description: "Jack Sparrow vive aventuras extraordinárias pelos mares."
-            },
-            {
-                id: "starwars",
-                title: "Star Wars",
-                year: "1977",
-                type: "Filme",
-                genre: "Ficção científica",
-                image: "https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
-                description: "Uma jornada épica em uma galáxia muito distante."
-            },
-            {
-                id: "jurassic",
-                title: "Jurassic World",
-                year: "2015",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/A0LZ4K0G0.jpg",
-                description: "Um parque de dinossauros se transforma em uma aventura."
-            },
-            {
-                id: "harrypotter",
-                title: "Harry Potter",
-                year: "2001",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/6A5x8G8G8.jpg",
-                description: "Um jovem bruxo descobre um universo de magia."
-            },
-            {
-                id: "avatar",
-                title: "Avatar",
-                year: "2009",
-                type: "Filme",
-                genre: "Ficção científica",
-                image: "https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg",
-                description: "Uma jornada extraordinária pelo mundo de Pandora."
-            },
-            {
-                id: "avatar2",
-                title: "Avatar: O Caminho da Água",
-                year: "2022",
-                type: "Filme",
-                genre: "Ficção científica",
-                image: "https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg",
-                description: "Jake e Neytiri protegem sua família em Pandora."
-            },
-            {
-                id: "junglebook",
-                title: "Mogli",
-                year: "2016",
-                type: "Filme",
-                genre: "Aventura",
-                image: "https://image.tmdb.org/t/p/w500/2E6pIbJien7B9y4.jpg",
-                description: "Um menino criado na floresta vive grandes aventuras."
-            },
-            {
-                id: "wonderland",
-                title: "Alice no País das Maravilhas",
-                year: "2010",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/1.jpg",
-                description: "Alice descobre um mundo mágico e surpreendente."
-            },
-            {
-                id: "maleficent",
-                title: "Malévola",
-                year: "2014",
-                type: "Filme",
-                genre: "Fantasia",
-                image: "https://image.tmdb.org/t/p/w500/2.jpg",
-                description: "Uma história de magia, escolhas e transformação."
-            },
-            {
-                id: "cruella",
-                title: "Cruella",
-                year: "2021",
-                type: "Filme",
-                genre: "Drama",
-                image: "https://image.tmdb.org/t/p/w500/3.jpg",
-                description: "Uma jovem estilista revela sua personalidade extraordinária."
-            }
-        ]
-    }
-
+const movies = [
+  {
+    id: 1,
+    title: "Além do Tempo",
+    year: 2025,
+    category: "Fantasia",
+    rating: "9,1",
+    symbol: "✦",
+    tag: "DESTAQUE",
+    bg: "linear-gradient(145deg,#24104f,#9861cf 52%,#f3b4e7)",
+    glow: "#e4aaff",
+    description: "Em um reino onde as horas estão desaparecendo, uma jovem viajante precisa descobrir o segredo de um relógio ancestral."
+  },
+  {
+    id: 2,
+    title: "A Última Coroa",
+    year: 2024,
+    category: "Aventura",
+    rating: "8,8",
+    symbol: "♛",
+    tag: "AVENTURA",
+    bg: "linear-gradient(145deg,#250b19,#9b243f 55%,#e9a54c)",
+    glow: "#ffb04c",
+    description: "Uma herdeira inesperada embarca em uma jornada para recuperar a história perdida de sua família."
+  },
+  {
+    id: 3,
+    title: "Mundos Paralelos",
+    year: 2026,
+    category: "Ficção científica",
+    rating: "9,3",
+    symbol: "✧",
+    tag: "SCI-FI",
+    bg: "linear-gradient(145deg,#061d3d,#087caa 55%,#79e3e4)",
+    glow: "#3adfff",
+    description: "Dois estudantes encontram uma passagem entre realidades e precisam impedir que os mundos se misturem."
+  },
+  {
+    id: 4,
+    title: "Entre Estrelas",
+    year: 2025,
+    category: "Romance",
+    rating: "8,7",
+    symbol: "☾",
+    tag: "ROMANCE",
+    bg: "linear-gradient(145deg,#48224e,#d77c9c 55%,#ffce9b)",
+    glow: "#ffb7c8",
+    description: "Durante um verão inesquecível, duas pessoas descobrem que os encontros mais improváveis podem mudar tudo."
+  },
+  {
+    id: 5,
+    title: "Cidade Infinita",
+    year: 2026,
+    category: "Ação",
+    rating: "9,0",
+    symbol: "⌁",
+    tag: "AÇÃO",
+    bg: "linear-gradient(145deg,#10143e,#5134a4 55%,#f05fc5)",
+    glow: "#a75bff",
+    description: "Em uma metrópole que nunca dorme, uma equipe precisa desvendar um mistério antes do amanhecer."
+  },
+  {
+    id: 6,
+    title: "Robô Amigo",
+    year: 2024,
+    category: "Animação",
+    rating: "8,9",
+    symbol: "◉",
+    tag: "FAMÍLIA",
+    bg: "linear-gradient(145deg,#07304c,#12a7c9 55%,#b4f4e9)",
+    glow: "#64eaff",
+    description: "Um pequeno robô perdido encontra uma família e aprende que amizade não depende de ser igual."
+  },
+  {
+    id: 7,
+    title: "Dragões do Céu",
+    year: 2025,
+    category: "Fantasia",
+    rating: "9,2",
+    symbol: "♨",
+    tag: "FANTASIA",
+    bg: "linear-gradient(145deg,#4a1b18,#d45a31 55%,#ffc06d)",
+    glow: "#ff9b43",
+    description: "Uma aprendiz de guardiã faz amizade com uma criatura lendária e parte para proteger seu povo."
+  },
+  {
+    id: 8,
+    title: "O Portal Secreto",
+    year: 2023,
+    category: "Aventura",
+    rating: "8,5",
+    symbol: "◇",
+    tag: "MISTÉRIO",
+    bg: "linear-gradient(145deg,#071b2a,#24516a 55%,#b8c4c7)",
+    glow: "#b5f0ff",
+    description: "Uma porta escondida em uma floresta revela pistas sobre um lugar que não aparece em nenhum mapa."
+  },
+  {
+    id: 9,
+    title: "O Mistério da Floresta",
+    year: 2025,
+    category: "Aventura",
+    rating: "8,6",
+    symbol: "♧",
+    tag: "MISTÉRIO",
+    bg: "linear-gradient(145deg,#101d36,#456c85 55%,#b1c6bd)",
+    glow: "#83b5d4",
+    description: "Quatro amigos investigam acontecimentos estranhos em uma floresta cheia de histórias."
+  },
+  {
+    id: 10,
+    title: "Segredos do Passado",
+    year: 2024,
+    category: "Romance",
+    rating: "8,4",
+    symbol: "❋",
+    tag: "DRAMA",
+    bg: "linear-gradient(145deg,#39132b,#a53f61 55%,#ed9e9b)",
+    glow: "#f18aa7",
+    description: "Uma carta antiga faz uma jovem revisitar lembranças e descobrir verdades sobre sua família."
+  },
+  {
+    id: 11,
+    title: "Nova Era",
+    year: 2026,
+    category: "Ficção científica",
+    rating: "9,0",
+    symbol: "✺",
+    tag: "SCI-FI",
+    bg: "linear-gradient(145deg,#20104e,#843ed0 55%,#ff76d1)",
+    glow: "#d18aff",
+    description: "No futuro, uma equipe de exploradores recebe um sinal vindo de uma região desconhecida do espaço."
+  },
+  {
+    id: 12,
+    title: "Geração Futura",
+    year: 2025,
+    category: "Ação",
+    rating: "8,7",
+    symbol: "⬡",
+    tag: "AÇÃO",
+    bg: "linear-gradient(145deg,#092b45,#2475a4 55%,#9cc9e8)",
+    glow: "#70caff",
+    description: "Jovens inventores usam suas habilidades para proteger a cidade de uma ameaça tecnológica."
+  },
+  {
+    id: 13,
+    title: "A Coroa Real",
+    year: 2023,
+    category: "Fantasia",
+    rating: "8,8",
+    symbol: "♕",
+    tag: "ÉPICO",
+    bg: "linear-gradient(145deg,#32120e,#a34c2e 55%,#e5b86b)",
+    glow: "#ffc66b",
+    description: "Uma antiga profecia coloca uma família real diante de uma escolha que mudará o reino."
+  },
+  {
+    id: 14,
+    title: "Grandes Planos",
+    year: 2024,
+    category: "Comédia",
+    rating: "8,2",
+    symbol: "✧",
+    tag: "COMÉDIA",
+    bg: "linear-gradient(145deg,#30234d,#bd718d 55%,#f2c2a0)",
+    glow: "#ffb6d0",
+    description: "Três amigos criam um plano ambicioso para realizar seus sonhos — com resultados inesperados."
+  },
+  {
+    id: 15,
+    title: "O Último Segredo",
+    year: 2026,
+    category: "Ação",
+    rating: "9,1",
+    symbol: "◈",
+    tag: "SUSPENSE",
+    bg: "linear-gradient(145deg,#031c3a,#075c9c 55%,#4ec8f1)",
+    glow: "#38baff",
+    description: "Uma investigadora segue pistas que revelam uma conspiração escondida há muitos anos."
+  },
+  {
+    id: 16,
+    title: "Verão Eterno",
+    year: 2025,
+    category: "Romance",
+    rating: "8,6",
+    symbol: "☼",
+    tag: "ROMANCE",
+    bg: "linear-gradient(145deg,#5c2354,#ed729d 55%,#ffcf86)",
+    glow: "#ffb4b5",
+    description: "Um grupo de amigos passa as férias em uma ilha e vive um verão que ficará para sempre na memória."
+  }
 ];
+
+// ELEMENTOS DO HTML
+
+const movieGrid = document.querySelector("#movieGrid");
+const favoritesGrid = document.querySelector("#favoritesGrid");
+const searchInput = document.querySelector("#searchInput");
+const clearSearch = document.querySelector("#clearSearch");
+const resultCount = document.querySelector("#resultCount");
+const emptyState = document.querySelector("#emptyState");
+const favoritesSection = document.querySelector("#favoritesSection");
+const favoritesEmpty = document.querySelector("#favoritesEmpty");
+const favoriteCount = document.querySelector("#favoriteCount");
+const dialog = document.querySelector("#movieDialog");
+
+let activeCategory = "Todos";
+let favorites = [];
+let showingFavorites = false;
+
+// CRIAR OS CARDS DOS FILMES
+
+function createCard(movie) {
+  const isFavorite = favorites.includes(movie.id);
+
+  const article = document.createElement("article");
+
+  article.className = "movie-card";
+  article.tabIndex = 0;
+
+  article.setAttribute(
+    "aria-label",
+    `${movie.title}, ${movie.category}, ${movie.year}. Abrir detalhes.`
+  );
+
+  article.innerHTML = `
+    <div class="poster"
+      style="--poster-bg:${movie.bg};--glow:${movie.glow}"
+      data-symbol="${movie.symbol}">
+
+      <div class="poster-top">
+        <span>CINEORA</span>
+        <span class="poster-tag">${movie.tag}</span>
+      </div>
+
+      <div class="poster-title">${movie.title}</div>
+    </div>
+
+    <div class="card-info">
+      <span class="card-title">${movie.title}</span>
+      <span class="card-year">${movie.year}</span>
+    </div>
+
+    <div class="card-actions">
+      <button class="icon-btn ${isFavorite ? "favorited" : ""}"
+        type="button"
+        aria-label="${isFavorite ? "Remover" : "Adicionar"} ${movie.title} aos favoritos">
+        ${isFavorite ? "♥" : "♡"}
+      </button>
+    </div>
+  `;
+
+  article.addEventListener("click", () => openDetails(movie));
+
+  article.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      if (event.target === article) {
+        event.preventDefault();
+        openDetails(movie);
+      }
+    }
+  });
+
+  article.querySelector(".icon-btn").addEventListener("click", event => {
+    event.stopPropagation();
+    toggleFavorite(movie.id);
+  });
+
+  return article;
+}
+
+// PESQUISA E FILTROS
+
+function filteredMovies() {
+  const term = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+
+  return movies.filter(movie => {
+    const matchesName = movie.title.toLocaleLowerCase("pt-BR").includes(term);
+
+    const matchesCategory =
+      activeCategory === "Todos" || movie.category === activeCategory;
+
+    return matchesName && matchesCategory;
+  });
+}
+
+// MOSTRAR OS FILMES NA TELA
+
+function renderMovies() {
+  const filtered = filteredMovies();
+
+  movieGrid.replaceChildren(...filtered.map(createCard));
+
+  resultCount.textContent =
+    `${filtered.length} ${filtered.length === 1 ? "filme encontrado" : "filmes encontrados"}`;
+
+  emptyState.hidden = filtered.length !== 0;
+
+  clearSearch.hidden = searchInput.value.length === 0;
+
+  renderFavorites();
+}
+
+// MOSTRAR FAVORITOS
+
+function renderFavorites() {
+  const saved = movies.filter(movie => favorites.includes(movie.id));
+
+  favoritesGrid.replaceChildren(...saved.map(createCard));
+
+  favoritesEmpty.hidden = saved.length !== 0;
+
+  favoriteCount.textContent = favorites.length;
+}
+
+// ADICIONAR E REMOVER FAVORITOS
+
+function toggleFavorite(id) {
+  favorites = favorites.includes(id)
+    ? favorites.filter(item => item !== id)
+    : [...favorites, id];
+
+  renderMovies();
+}
+
+// ABRIR DETALHES DOS FILMES
+
+function openDetails(movie) {
+  document.querySelector("#dialogTitle").textContent = movie.title;
+
+  document.querySelector("#dialogCategory").textContent =
+    movie.category.toUpperCase();
+
+  document.querySelector("#dialogMeta").textContent =
+    `${movie.year} • ★ ${movie.rating} • ${movie.category}`;
+
+  document.querySelector("#dialogDescription").textContent =
+    movie.description;
+
+  const art = document.querySelector("#dialogArt");
+
+  art.style.setProperty("--poster-bg", movie.bg);
+  art.style.setProperty("--glow", movie.glow);
+  art.dataset.symbol = movie.symbol;
+
+  const favoriteButton = document.querySelector("#dialogFavorite");
+
+  favoriteButton.textContent = favorites.includes(movie.id)
+    ? "♥ Remover da minha lista"
+    : "♡ Adicionar à minha lista";
+
+  favoriteButton.onclick = () => {
+    toggleFavorite(movie.id);
+
+    favoriteButton.textContent = favorites.includes(movie.id)
+      ? "♥ Remover da minha lista"
+      : "♡ Adicionar à minha lista";
+  };
+
+  dialog.showModal();
+}
+
+// FILTRO POR CATEGORIA
+
+document.querySelector("#categoryFilters").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.toggle("selected", chip === button);
+  });
+
+  renderMovies();
+});
+
+// PESQUISA EM TEMPO REAL
+
+searchInput.addEventListener("input", renderMovies);
+
+document.querySelector("#searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+});
+
+// LIMPAR PESQUISA
+
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  renderMovies();
+  searchInput.focus();
+});
+
+// LIMPAR FILTROS
+
+document.querySelector("#resetFilters").addEventListener("click", () => {
+  searchInput.value = "";
+
+  activeCategory = "Todos";
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.toggle("selected", chip.dataset.category === "Todos");
+  });
+
+  renderMovies();
+});
+
+// MOSTRAR MINHA LISTA
+
+document.querySelector("#showFavorites").addEventListener("click", () => {
+  showingFavorites = !showingFavorites;
+
+  favoritesSection.hidden = !showingFavorites;
+
+  if (showingFavorites) {
+    favoritesSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+});
+
+// FECHAR JANELA DE DETALHES
+
+document.querySelector("#closeDialog").addEventListener("click", () => {
+  dialog.close();
+});
+
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) {
+    dialog.close();
+  }
+});
+
+// BOTÃO DO BANNER PRINCIPAL
+
+document.querySelector("#heroWatch").addEventListener("click", () => {
+  openDetails({
+    id: 100,
+    title: "O Reino Encantado",
+    year: 2026,
+    category: "Fantasia",
+    rating: "9,2",
+    symbol: "✦",
+    bg: "linear-gradient(145deg,#17113d,#6945a8 55%,#f4c6ff)",
+    glow: "#e8b5ff",
+    description: "Quando a última estrela desaparecer, uma jovem precisará encontrar a magia que ainda existe no mundo."
+  });
+});
+
+document.querySelector("#heroInfo").addEventListener("click", () => {
+  document.querySelector("#heroWatch").click();
+});
+
+// MENU PARA CELULAR
+
+const mobileMenu = document.querySelector("#mobileMenu");
+
+mobileMenu.addEventListener("click", () => {
+  const nav = document.querySelector(".main-nav");
+
+  const isOpen = nav.classList.toggle("open");
+
+  mobileMenu.setAttribute("aria-expanded", String(isOpen));
+
+  mobileMenu.textContent = isOpen ? "×" : "☰";
+});
+
+document.querySelectorAll(".main-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelector(".main-nav").classList.remove("open");
+
+    mobileMenu.setAttribute("aria-expanded", "false");
+
+    mobileMenu.textContent = "☰";
+  });
+});
+
+// INICIAR O CATÁLOGO
+
+renderMovies();
