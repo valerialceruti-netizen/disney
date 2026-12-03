@@ -184,26 +184,21 @@ a {
   font-size: 24px;
 }
 
-/* BANNER PRINCIPAL */
 
-main {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 4.2%;
+/* BANNER COM IMAGEM DA MOANA */
+
+.hero-art {
+  inset: 0;
+  background:
+    linear-gradient(90deg, #070812 0%, transparent 75%),
+    linear-gradient(0deg, #07081255, transparent 65%),
+    url("https://lumiere-a.akamaihd.net/v1/images/pp_moana_herobanner_20530_13033e09.jpeg?region=0%2C0%2C2048%2C878&width=1536")
+    center 40% / cover no-repeat;
 }
 
-.hero {
-  min-height: 390px;
-  height: min(43vw,490px);
-  max-height: 490px;
-  margin: 25px 0 42px;
-  border: 1px solid #28243e;
-  border-radius: 20px;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(110deg,#14102c,#34205d 50%,#0c1024);
+.hero-art::before,
+.hero-art::after {
+  display: none;
 }
 
 .hero-art {

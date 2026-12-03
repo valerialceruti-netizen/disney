@@ -1,199 +1,152 @@
 // CINEORA — Catálogo de filmes
-
 const movies = [
   {
-    id: 1,
-    title: "Além do Tempo",
-    year: 2025,
-    category: "Fantasia",
-    rating: "9,1",
-    symbol: "✦",
-    tag: "DESTAQUE",
-    bg: "linear-gradient(145deg,#24104f,#9861cf 52%,#f3b4e7)",
-    glow: "#e4aaff",
-    description: "Em um reino onde as horas estão desaparecendo, uma jovem viajante precisa descobrir o segredo de um relógio ancestral."
+    id: 1, title: "Moana", year: 2016,
+    category: "Animação", rating: "8.0",
+    symbol: "🌊", tag: "Disney",
+    bg: "linear-gradient(145deg,#087e9b,#45c5c9)",
+    glow: "#45c5c9",
+    description: "Uma jovem navegadora parte em uma aventura pelo oceano."
   },
   {
-    id: 2,
-    title: "A Última Coroa",
-    year: 2024,
-    category: "Aventura",
-    rating: "8,8",
-    symbol: "♛",
-    tag: "AVENTURA",
-    bg: "linear-gradient(145deg,#250b19,#9b243f 55%,#e9a54c)",
-    glow: "#ffb04c",
-    description: "Uma herdeira inesperada embarca em uma jornada para recuperar a história perdida de sua família."
+    id: 2, title: "Frozen", year: 2013,
+    category: "Fantasia", rating: "8.0",
+    symbol: "❄️", tag: "Disney",
+    bg: "linear-gradient(145deg,#3978b9,#b8eaff)",
+    glow: "#b8eaff",
+    description: "Duas irmãs vivem uma aventura em um reino congelado."
   },
   {
-    id: 3,
-    title: "Mundos Paralelos",
-    year: 2026,
-    category: "Ficção científica",
-    rating: "9,3",
-    symbol: "✧",
-    tag: "SCI-FI",
-    bg: "linear-gradient(145deg,#061d3d,#087caa 55%,#79e3e4)",
-    glow: "#3adfff",
-    description: "Dois estudantes encontram uma passagem entre realidades e precisam impedir que os mundos se misturem."
+    id: 3, title: "Encanto", year: 2021,
+    category: "Fantasia", rating: "7.2",
+    symbol: "🦋", tag: "Disney",
+    bg: "linear-gradient(145deg,#7938a5,#e9a83c)",
+    glow: "#e9a83c",
+    description: "Uma família extraordinária vive em uma casa mágica."
   },
   {
-    id: 4,
-    title: "Entre Estrelas",
-    year: 2025,
-    category: "Romance",
-    rating: "8,7",
-    symbol: "☾",
-    tag: "ROMANCE",
-    bg: "linear-gradient(145deg,#48224e,#d77c9c 55%,#ffce9b)",
-    glow: "#ffb7c8",
-    description: "Durante um verão inesquecível, duas pessoas descobrem que os encontros mais improváveis podem mudar tudo."
+    id: 4, title: "O Rei Leão", year: 1994,
+    category: "Aventura", rating: "8.5",
+    symbol: "🦁", tag: "Disney",
+    bg: "linear-gradient(145deg,#a64e18,#e6b34d)",
+    glow: "#e6b34d",
+    description: "Simba aprende sobre coragem e responsabilidade."
   },
   {
-    id: 5,
-    title: "Cidade Infinita",
-    year: 2026,
-    category: "Ação",
-    rating: "9,0",
-    symbol: "⌁",
-    tag: "AÇÃO",
-    bg: "linear-gradient(145deg,#10143e,#5134a4 55%,#f05fc5)",
-    glow: "#a75bff",
-    description: "Em uma metrópole que nunca dorme, uma equipe precisa desvendar um mistério antes do amanhecer."
+    id: 5, title: "Zootopia", year: 2016,
+    category: "Animação", rating: "8.0",
+    symbol: "🐰", tag: "Disney",
+    bg: "linear-gradient(145deg,#287c63,#83c5a2)",
+    glow: "#83c5a2",
+    description: "Uma coelha policial enfrenta desafios em uma grande cidade."
   },
   {
-    id: 6,
-    title: "Robô Amigo",
-    year: 2024,
-    category: "Animação",
-    rating: "8,9",
-    symbol: "◉",
-    tag: "FAMÍLIA",
-    bg: "linear-gradient(145deg,#07304c,#12a7c9 55%,#b4f4e9)",
-    glow: "#64eaff",
-    description: "Um pequeno robô perdido encontra uma família e aprende que amizade não depende de ser igual."
+    id: 6, title: "Toy Story", year: 1995,
+    category: "Animação", rating: "8.3",
+    symbol: "🤠", tag: "Pixar",
+    bg: "linear-gradient(145deg,#2462a5,#e6b94b)",
+    glow: "#e6b94b",
+    description: "Brinquedos vivem aventuras quando ninguém está olhando."
   },
   {
-    id: 7,
-    title: "Dragões do Céu",
-    year: 2025,
-    category: "Fantasia",
-    rating: "9,2",
-    symbol: "♨",
-    tag: "FANTASIA",
-    bg: "linear-gradient(145deg,#4a1b18,#d45a31 55%,#ffc06d)",
-    glow: "#ff9b43",
-    description: "Uma aprendiz de guardiã faz amizade com uma criatura lendária e parte para proteger seu povo."
+    id: 7, title: "Procurando Nemo", year: 2003,
+    category: "Aventura", rating: "8.2",
+    symbol: "🐠", tag: "Pixar",
+    bg: "linear-gradient(145deg,#0876ad,#f18b36)",
+    glow: "#f18b36",
+    description: "Um peixe-palhaço atravessa o oceano procurando seu filho."
   },
   {
-    id: 8,
-    title: "O Portal Secreto",
-    year: 2023,
-    category: "Aventura",
-    rating: "8,5",
-    symbol: "◇",
-    tag: "MISTÉRIO",
-    bg: "linear-gradient(145deg,#071b2a,#24516a 55%,#b8c4c7)",
-    glow: "#b5f0ff",
-    description: "Uma porta escondida em uma floresta revela pistas sobre um lugar que não aparece em nenhum mapa."
+    id: 8, title: "Divertida Mente", year: 2015,
+    category: "Animação", rating: "8.1",
+    symbol: "🧠", tag: "Pixar",
+    bg: "linear-gradient(145deg,#5842ad,#e9a64b)",
+    glow: "#e9a64b",
+    description: "As emoções de uma garota vivem grandes mudanças."
   },
   {
-    id: 9,
-    title: "O Mistério da Floresta",
-    year: 2025,
-    category: "Aventura",
-    rating: "8,6",
-    symbol: "♧",
-    tag: "MISTÉRIO",
-    bg: "linear-gradient(145deg,#101d36,#456c85 55%,#b1c6bd)",
-    glow: "#83b5d4",
-    description: "Quatro amigos investigam acontecimentos estranhos em uma floresta cheia de histórias."
+    id: 9, title: "Ratatouille", year: 2007,
+    category: "Comédia", rating: "8.1",
+    symbol: "🐀", tag: "Pixar",
+    bg: "linear-gradient(145deg,#9c3e30,#e6a04b)",
+    glow: "#e6a04b",
+    description: "Um ratinho sonha em se tornar um grande chef."
   },
   {
-    id: 10,
-    title: "Segredos do Passado",
-    year: 2024,
-    category: "Romance",
-    rating: "8,4",
-    symbol: "❋",
-    tag: "DRAMA",
-    bg: "linear-gradient(145deg,#39132b,#a53f61 55%,#ed9e9b)",
-    glow: "#f18aa7",
-    description: "Uma carta antiga faz uma jovem revisitar lembranças e descobrir verdades sobre sua família."
+    id: 10, title: "Viva: A Vida é uma Festa", year: 2017,
+    category: "Fantasia", rating: "8.4",
+    symbol: "🎸", tag: "Pixar",
+    bg: "linear-gradient(145deg,#7c286f,#e6a43e)",
+    glow: "#e6a43e",
+    description: "Miguel embarca em uma jornada pelo mundo dos antepassados."
   },
   {
-    id: 11,
-    title: "Nova Era",
-    year: 2026,
-    category: "Ficção científica",
-    rating: "9,0",
-    symbol: "✺",
-    tag: "SCI-FI",
-    bg: "linear-gradient(145deg,#20104e,#843ed0 55%,#ff76d1)",
-    glow: "#d18aff",
-    description: "No futuro, uma equipe de exploradores recebe um sinal vindo de uma região desconhecida do espaço."
+    id: 11, title: "A Pequena Sereia", year: 1989,
+    category: "Fantasia", rating: "7.6",
+    symbol: "🧜‍♀️", tag: "Disney",
+    bg: "linear-gradient(145deg,#087e91,#b84c9c)",
+    glow: "#b84c9c",
+    description: "Ariel sonha em conhecer o mundo dos humanos."
   },
   {
-    id: 12,
-    title: "Geração Futura",
-    year: 2025,
-    category: "Ação",
-    rating: "8,7",
-    symbol: "⬡",
-    tag: "AÇÃO",
-    bg: "linear-gradient(145deg,#092b45,#2475a4 55%,#9cc9e8)",
-    glow: "#70caff",
-    description: "Jovens inventores usam suas habilidades para proteger a cidade de uma ameaça tecnológica."
+    id: 12, title: "Aladdin", year: 1992,
+    category: "Aventura", rating: "8.0",
+    symbol: "🕌", tag: "Disney",
+    bg: "linear-gradient(145deg,#244a91,#d49b36)",
+    glow: "#d49b36",
+    description: "Um jovem encontra uma lâmpada mágica e um gênio."
   },
   {
-    id: 13,
-    title: "A Coroa Real",
-    year: 2023,
-    category: "Fantasia",
-    rating: "8,8",
-    symbol: "♕",
-    tag: "ÉPICO",
-    bg: "linear-gradient(145deg,#32120e,#a34c2e 55%,#e5b86b)",
-    glow: "#ffc66b",
-    description: "Uma antiga profecia coloca uma família real diante de uma escolha que mudará o reino."
+    id: 13, title: "Mulan", year: 1998,
+    category: "Aventura", rating: "7.7",
+    symbol: "⚔️", tag: "Disney",
+    bg: "linear-gradient(145deg,#8e293c,#d9a34a)",
+    glow: "#d9a34a",
+    description: "Mulan embarca em uma jornada para proteger sua família."
   },
   {
-    id: 14,
-    title: "Grandes Planos",
-    year: 2024,
-    category: "Comédia",
-    rating: "8,2",
-    symbol: "✧",
-    tag: "COMÉDIA",
-    bg: "linear-gradient(145deg,#30234d,#bd718d 55%,#f2c2a0)",
-    glow: "#ffb6d0",
-    description: "Três amigos criam um plano ambicioso para realizar seus sonhos — com resultados inesperados."
+    id: 14, title: "Valente", year: 2012,
+    category: "Aventura", rating: "7.1",
+    symbol: "🏹", tag: "Pixar",
+    bg: "linear-gradient(145deg,#315b35,#a9a34e)",
+    glow: "#a9a34e",
+    description: "Merida busca mudar seu destino e salvar sua família."
   },
   {
-    id: 15,
-    title: "O Último Segredo",
-    year: 2026,
-    category: "Ação",
-    rating: "9,1",
-    symbol: "◈",
-    tag: "SUSPENSE",
-    bg: "linear-gradient(145deg,#031c3a,#075c9c 55%,#4ec8f1)",
-    glow: "#38baff",
-    description: "Uma investigadora segue pistas que revelam uma conspiração escondida há muitos anos."
+    id: 15, title: "Up: Altas Aventuras", year: 2009,
+    category: "Aventura", rating: "8.3",
+    symbol: "🎈", tag: "Pixar",
+    bg: "linear-gradient(145deg,#397bb1,#e5a94d)",
+    glow: "#e5a94d",
+    description: "Carl realiza uma viagem extraordinária com sua casa."
   },
   {
-    id: 16,
-    title: "Verão Eterno",
-    year: 2025,
-    category: "Romance",
-    rating: "8,6",
-    symbol: "☼",
-    tag: "ROMANCE",
-    bg: "linear-gradient(145deg,#5c2354,#ed729d 55%,#ffcf86)",
-    glow: "#ffb4b5",
-    description: "Um grupo de amigos passa as férias em uma ilha e vive um verão que ficará para sempre na memória."
+    id: 16, title: "Os Incríveis", year: 2004,
+    category: "Ação", rating: "8.0",
+    symbol: "🦸", tag: "Pixar",
+    bg: "linear-gradient(145deg,#a92828,#e7a43d)",
+    glow: "#e7a43d",
+    description: "Uma família de super-heróis precisa salvar o mundo."
+  },
+  {
+    id: 17, title: "Luca", year: 2021,
+    category: "Aventura", rating: "7.4",
+    symbol: "🌊", tag: "Pixar",
+    bg: "linear-gradient(145deg,#147c91,#e4b34e)",
+    glow: "#e4b34e",
+    description: "Dois amigos vivem um verão inesquecível na Itália."
+  },
+  {
+    id: 18, title: "Elementos", year: 2023,
+    category: "Romance", rating: "7.0",
+    symbol: "🔥", tag: "Pixar",
+    bg: "linear-gradient(145deg,#b94b37,#e69c4d)",
+    glow: "#e69c4d",
+    description: "Dois elementos muito diferentes descobrem uma conexão especial."
   }
 ];
+    
+    
 
 // ELEMENTOS DO HTML
 
@@ -442,15 +395,17 @@ dialog.addEventListener("click", event => {
 document.querySelector("#heroWatch").addEventListener("click", () => {
   openDetails({
     id: 100,
-    title: "O Reino Encantado",
-    year: 2026,
-    category: "Fantasia",
-    rating: "9,2",
-    symbol: "✦",
-    bg: "linear-gradient(145deg,#17113d,#6945a8 55%,#f4c6ff)",
-    glow: "#e8b5ff",
-    description: "Quando a última estrela desaparecer, uma jovem precisará encontrar a magia que ainda existe no mundo."
-  });
+    openDetails({
+  id: 100,
+  title: "Moana",
+  year: 2016,
+  category: "Animação",
+  rating: "9,2",
+  symbol: "🌊",
+  bg: "linear-gradient(145deg,#073b58,#12a7c9,#b4f4e9)",
+  glow: "#64eaff",
+  description: "Uma jovem aventureira atravessa o oceano ao lado de Maui para salvar seu povo e descobrir seu próprio destino."
+});
 });
 
 document.querySelector("#heroInfo").addEventListener("click", () => {
