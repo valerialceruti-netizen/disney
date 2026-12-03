@@ -2,8 +2,6 @@
    CINEORA — CATÁLOGO DE FILMES
 ======================================== */
 
-/* FILMES E CAPAS */
-
 const movies = [
     {
         id: 1,
@@ -92,7 +90,7 @@ const movies = [
         category: "Comédia",
         studio: "Pixar",
         symbol: "🐀",
-        poster: "https://www.impawards.com/2007/poaters/ratatouille.jpg"
+        poster: "https://www.impawards.com/2007/posters/ratatouille.jpg",
         description: "Remy é um ratinho que sonha em se tornar um grande chef de cozinha."
     },
     {
@@ -152,7 +150,7 @@ const movies = [
         category: "Aventura",
         studio: "Pixar",
         symbol: "🎈",
-        poster: "https://www.impawards.com/2009/posters/up.jpg"
+        poster: "https://www.impawards.com/2009/posters/up.jpg",
         description: "Carl e Russell embarcam em uma viagem extraordinária em uma casa cheia de balões."
     },
     {
@@ -187,89 +185,60 @@ const movies = [
     }
 ];
 
-
-/* ========================================
-   ELEMENTOS DA PÁGINA
-======================================== */
+/* ELEMENTOS */
 
 const movieGrid = document.getElementById("movieGrid");
 const favoritesGrid = document.getElementById("favoritesGrid");
-
-const searchInput =
-    document.getElementById("searchInput") ||
-    document.querySelector("[data-search]") ||
-    document.querySelector(".search-box input");
-
-const categoryFilters =
-    document.getElementById("categoryFilters") ||
-    document.querySelector(".category-filters") ||
-    document.querySelector(".filters");
-
+const searchInput = document.getElementById("searchInput");
+const filterList = document.getElementById("filterList");
 const movieDialog = document.getElementById("movieDialog");
-const dialogContent = document.getElementById("dialogContent");
+const dialogClose = document.getElementById("dialogClose");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogTag = document.getElementById("dialogTag");
+const dialogMeta = document.getElementById("dialogMeta");
+const dialogDescription = document.getElementById("dialogDescription");
+const dialogSymbol = document.getElementById("dialogSymbol");
+const dialogFavorite = document.getElementById("dialogFavorite");
+const heroWatch = document.getElementById("heroWatch");
+const heroInfo = document.getElementById("heroInfo");
+const movieCount = document.getElementById("movieCount");
+const emptyMessage = document.getElementById("emptyMessage");
+const favoritesEmpty = document.getElementById("favoritesEmpty");
 
 let selectedCategory = "Todos";
 let searchTerm = "";
+let currentMovieId = null;
 let favorites = [];
-
-
-/* ========================================
-   FAVORITOS
-======================================== */
 
 try {
     favorites = JSON.parse(localStorage.getItem("cineora-favorites")) || [];
-} catch (error) {
+} catch {
     favorites = [];
 }
 
 function saveFavorites() {
-    try {
-        localStorage.setItem(
-            "cineora-favorites",
-            JSON.stringify(favorites)
-        );
-    } catch (error) {
-        console.warn("Não foi possível salvar os favoritos.");
-    }
+    localStorage.setItem("cineora-favorites", JSON.stringify(favorites));
 }
 
-
-/* ========================================
-   CRIAR FILMES
-======================================== */
+/* CARTÕES */
 
 function createMovieCard(movie) {
     const isFavorite = favorites.includes(movie.id);
 
     return `
         <article class="movie-card">
-
             <div class="poster">
-
-                <img
-                    class="poster-image"
+                <img class="poster-image"
                     src="${movie.poster}"
-                    alt="Capa do filme ${movie.title}"
-                    loading="lazy"
-                >
+                    alt="Capa de ${movie.title}"
+                    loading="lazy">
 
-                <span class="poster-brand">
-                    ${movie.studio}
-                </span>
-
-                <span class="poster-symbol">
-                    ${movie.symbol}
-                </span>
-
-                <h3 class="poster-title">
-                    ${movie.title}
-                </h3>
-
+                <span class="poster-brand">${movie.studio}</span>
+                <span class="poster-symbol">${movie.symbol}</span>
+                <h3 class="poster-title">${movie.title}</h3>
             </div>
 
             <div class="movie-info">
-
                 <h3>${movie.title}</h3>
 
                 <div class="movie-meta">
@@ -278,88 +247,46 @@ function createMovieCard(movie) {
                 </div>
 
                 <div class="card-actions">
-
-                    <button
-                        class="card-button"
-                        data-details="${movie.id}"
-                        type="button"
-                    >
+                    <button class="card-button" data-details="${movie.id}">
                         Ver detalhes
                     </button>
 
-                    <button
-                        class="favorite-button ${isFavorite ? "active" : ""}"
-                        data-favorite="${movie.id}"
-                        type="button"
-                        aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}"
-                        title="Favoritar"
-                    >
-                        ${isFavorite ? "♥" : "♡"}
+                    <button class="favorite-button ${isFavorite ? "active" : ""}"
+                        data-favorite="${movie.id}">
+                        ${isFavorite ? "♥️" : "♡"}
                     </button>
-
                 </div>
-
             </div>
-
         </article>
     `;
 }
 
-
-/* ========================================
-   CORRIGIR IMAGENS QUE NÃO CARREGAREM
-======================================== */
+/* IMAGENS */
 
 function activateImageFallbacks(container) {
     if (!container) return;
 
-    const images = container.querySelectorAll(".poster-image");
-
-    images.forEach((image) => {
+    container.querySelectorAll(".poster-image").forEach(image => {
         image.addEventListener("error", function () {
-            const poster = this.closest(".poster");
-
-            if (poster) {
-                poster.classList.add("image-error");
-            }
-
             this.style.display = "none";
-        }, { once: true });
+            this.closest(".poster")?.classList.add("image-error");
+        });
 
         image.addEventListener("load", function () {
-            const poster = this.closest(".poster");
-
-            if (poster) {
-                poster.classList.add("has-image");
-                poster.classList.remove("image-error");
-            }
-        }, { once: true });
+            this.closest(".poster")?.classList.add("has-image");
+        });
 
         if (image.complete && image.naturalWidth > 0) {
-            const poster = image.closest(".poster");
-
-            if (poster) {
-                poster.classList.add("has-image");
-            }
+            image.closest(".poster")?.classList.add("has-image");
         }
     });
 }
 
-
-/* ========================================
-   EXIBIR FILMES
-======================================== */
+/* CATÁLOGO */
 
 function renderMovies() {
-    if (!movieGrid) {
-        console.error("Não encontrei o elemento #movieGrid no HTML.");
-        return;
-    }
-
-    let filteredMovies = movies.filter((movie) => {
-        const matchesSearch =
-            movie.title.toLowerCase().includes(searchTerm);
-
+    const filtered = movies.filter(movie => {
+        const matchesSearch = movie.title.toLowerCase().includes(searchTerm);
         const matchesCategory =
             selectedCategory === "Todos" ||
             movie.category === selectedCategory;
@@ -367,304 +294,168 @@ function renderMovies() {
         return matchesSearch && matchesCategory;
     });
 
-    if (filteredMovies.length === 0) {
-        movieGrid.innerHTML = `
-            <p class="empty-message">
-                Nenhum filme encontrado. Tente outra pesquisa.
-            </p>
-        `;
-        return;
-    }
-
-    movieGrid.innerHTML = filteredMovies
-        .map(createMovieCard)
-        .join("");
+    movieGrid.innerHTML = filtered.map(createMovieCard).join("");
 
     activateImageFallbacks(movieGrid);
+
+    movieCount.textContent = `${filtered.length} filmes`;
+
+    emptyMessage.hidden = filtered.length !== 0;
+
     renderFavorites();
 }
 
+/* FILTROS */
 
-/* ========================================
-   FILTROS DE CATEGORIA
-======================================== */
+if (filterList) {
+    filterList.addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
 
-const categories = [
-    "Todos",
-    "Animação",
-    "Aventura",
-    "Fantasia",
-    "Ação",
-    "Romance",
-    "Comédia"
-];
+        selectedCategory = button.dataset.category;
 
-function createCategoryFilters() {
-    if (!categoryFilters) {
-        if (!movieGrid) return;
+        filterList.querySelectorAll(".filter-chip").forEach(chip => {
+            chip.classList.toggle("active", chip === button);
+        });
 
-        const filters = document.createElement("div");
-        filters.id = "categoryFilters";
-        filters.className = "category-filters";
-
-        movieGrid.parentNode.insertBefore(filters, movieGrid);
-
-        categoryFiltersElement(filters);
-        return;
-    }
-
-    categoryFiltersElement(categoryFilters);
-}
-
-function categoryFiltersElement(container) {
-    container.innerHTML = categories.map((category) => `
-        <button
-            type="button"
-            class="filter-chip ${category === selectedCategory ? "active" : ""}"
-            data-category="${category}"
-        >
-            ${category}
-        </button>
-    `).join("");
-}
-
-function updateCategoryButtons() {
-    document.querySelectorAll("[data-category]").forEach((button) => {
-        button.classList.toggle(
-            "active",
-            button.dataset.category === selectedCategory
-        );
+        renderMovies();
     });
 }
 
-
-/* ========================================
-   PESQUISA EM TEMPO REAL
-======================================== */
+/* PESQUISA */
 
 if (searchInput) {
-    searchInput.addEventListener("input", (event) => {
-        searchTerm = event.target.value
-            .toLowerCase()
-            .trim();
-
+    searchInput.addEventListener("input", event => {
+        searchTerm = event.target.value.toLowerCase().trim();
         renderMovies();
     });
 }
 
+/* FAVORITOS */
 
-/* ========================================
-   CLIQUES NOS FILTROS E CARDS
-======================================== */
-
-document.addEventListener("click", (event) => {
-
-    const categoryButton = event.target.closest("[data-category]");
-
-    if (categoryButton) {
-        selectedCategory = categoryButton.dataset.category;
-
-        updateCategoryButtons();
-        renderMovies();
-        return;
-    }
-
-    const favoriteButton = event.target.closest("[data-favorite]");
-
-    if (favoriteButton) {
-        const movieId = Number(favoriteButton.dataset.favorite);
-
-        toggleFavorite(movieId);
-        return;
-    }
-
-    const detailsButton = event.target.closest("[data-details]");
-
-    if (detailsButton) {
-        const movieId = Number(detailsButton.dataset.details);
-
-        openMovieDetails(movieId);
-    }
-});
-
-
-/* ========================================
-   ADICIONAR OU REMOVER FAVORITOS
-======================================== */
-
-function toggleFavorite(movieId) {
-    if (favorites.includes(movieId)) {
-        favorites = favorites.filter((id) => id !== movieId);
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
     } else {
-        favorites.push(movieId);
+        favorites.push(id);
     }
 
     saveFavorites();
     renderMovies();
+
+    if (currentMovieId === id && movieDialog.open) {
+        updateDialogFavorite();
+    }
 }
 
-
-/* ========================================
-   MOSTRAR FAVORITOS
-======================================== */
-
 function renderFavorites() {
-    if (!favoritesGrid) return;
-
-    const favoriteMovies = movies.filter((movie) =>
+    const favoriteMovies = movies.filter(movie =>
         favorites.includes(movie.id)
     );
 
-    if (favoriteMovies.length === 0) {
-        favoritesGrid.innerHTML = `
-            <p class="empty-message">
-                Você ainda não adicionou filmes aos favoritos.
-            </p>
-        `;
-        return;
-    }
-
-    favoritesGrid.innerHTML = favoriteMovies
-        .map(createMovieCard)
-        .join("");
+    favoritesGrid.innerHTML = favoriteMovies.map(createMovieCard).join("");
 
     activateImageFallbacks(favoritesGrid);
+
+    favoritesEmpty.hidden = favoriteMovies.length !== 0;
 }
 
+/* DETALHES */
 
-/* ========================================
-   DETALHES DO FILME
-======================================== */
+function openMovieDetails(id) {
+    const movie = movies.find(item => item.id === id);
+    if (!movie) return;
 
-function openMovieDetails(movieId) {
-    const movie = movies.find((item) => item.id === movieId);
+    currentMovieId = id;
 
-    if (!movie || !movieDialog || !dialogContent) return;
+    dialogTitle.textContent = movie.title;
+    dialogTag.textContent = movie.studio;
+    dialogMeta.innerHTML = `<span>${movie.year}</span> • <span>${movie.category}</span>`;
+    dialogDescription.textContent = movie.description;
+    dialogSymbol.textContent = movie.symbol;
 
-    dialogContent.innerHTML = `
-        <button
-            class="dialog-close"
-            type="button"
-            aria-label="Fechar"
-        >
-            ×
-        </button>
+    updateDialogFavorite();
 
-        <img
-            class="dialog-poster"
-            src="${movie.poster}"
-            alt="Capa de ${movie.title}"
-        >
+    movieDialog.showModal();
+}
 
-        <span class="hero-tag">${movie.studio}</span>
+function updateDialogFavorite() {
+    const isFavorite = favorites.includes(currentMovieId);
 
-        <h2>${movie.title}</h2>
+    dialogFavorite.textContent = isFavorite
+        ? "♥️ Remover dos favoritos"
+        : "♡ Adicionar à minha lista";
+}
 
-        <div class="movie-meta">
-            <span>${movie.year}</span>
-            <span>${movie.category}</span>
-        </div>
+dialogClose.addEventListener("click", () => movieDialog.close());
 
-        <p>${movie.description}</p>
-
-        <button
-            class="btn-primary"
-            type="button"
-            data-favorite="${movie.id}"
-        >
-            ${favorites.includes(movie.id)
-                ? "♥ Remover dos favoritos"
-                : "♡ Adicionar aos favoritos"}
-        </button>
-    `;
-
-    const closeButton = dialogContent.querySelector(".dialog-close");
-
-    closeButton.addEventListener("click", () => {
-        movieDialog.close();
-    });
-
-    const dialogImage = dialogContent.querySelector(".dialog-poster");
-
-    dialogImage.addEventListener("error", () => {
-        dialogImage.style.display = "none";
-    });
-
-    if (typeof movieDialog.showModal === "function") {
-        movieDialog.showModal();
-    } else {
-        movieDialog.setAttribute("open", "");
+dialogFavorite.addEventListener("click", () => {
+    if (currentMovieId !== null) {
+        toggleFavorite(currentMovieId);
     }
+});
+
+movieDialog.addEventListener("click", event => {
+    if (event.target === movieDialog) {
+        movieDialog.close();
+    }
+});
+
+/* CLIQUES NOS FILMES */
+
+document.addEventListener("click", event => {
+    const details = event.target.closest("[data-details]");
+    const favorite = event.target.closest("[data-favorite]");
+
+    if (details) {
+        openMovieDetails(Number(details.dataset.details));
+    }
+
+    if (favorite) {
+        toggleFavorite(Number(favorite.dataset.favorite));
+    }
+});
+
+/* BANNER — HOMEM-ARANHA */
+
+function openSpiderMan() {
+    dialogTitle.textContent = "Homem-Aranha";
+    dialogTag.textContent = "Marvel";
+    dialogMeta.innerHTML = "<span>2016</span> • <span>Animação</span> • <span>1h 47min</span>";
+    dialogDescription.textContent =
+        "Um herói que precisa equilibrar sua vida pessoal com a responsabilidade de proteger a cidade.";
+    dialogSymbol.textContent = "🕷️";
+
+    dialogFavorite.style.display = "none";
+    movieDialog.showModal();
 }
 
+heroWatch.addEventListener("click", openSpiderMan);
+heroInfo.addEventListener("click", openSpiderMan);
 
-/* ========================================
-   FECHAR JANELA AO CLICAR FORA
-======================================== */
+movieDialog.addEventListener("close", () => {
+    dialogFavorite.style.display = "";
+});
 
-if (movieDialog) {
-    movieDialog.addEventListener("click", (event) => {
-        if (event.target === movieDialog) {
-            movieDialog.close();
-        }
+/* MENU MOBILE */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("mobile-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("mobile-open");
+        menuToggle.setAttribute("aria-expanded", "false");
     });
-}
+});
 
+/* INICIALIZAÇÃO */
 
-/* ========================================
-   MENU PARA CELULAR
-======================================== */
-
-const menuToggle =
-    document.getElementById("menuToggle") ||
-    document.querySelector(".menu-toggle");
-
-const mobileMenu =
-    document.getElementById("mobileMenu") ||
-    document.querySelector(".mobile-menu");
-
-if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-        mobileMenu.classList.toggle("open");
-
-        const isOpen = mobileMenu.classList.contains("open");
-
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            mobileMenu.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
-}
-
-
-/* ========================================
-   BOTÃO DO BANNER
-======================================== */
-
-const heroButton =
-    document.getElementById("heroWatchButton") ||
-    document.querySelector(".hero .btn-primary");
-
-if (heroButton) {
-    heroButton.addEventListener("click", () => {
-        const moana = movies.find((movie) => movie.id === 1);
-
-        if (moana) {
-            openMovieDetails(moana.id);
-        }
-    });
-}
-
-
-/* ========================================
-   INICIALIZAÇÃO
-======================================== */
-
-createCategoryFilters();
 renderMovies();
 
 console.log("CINEORA carregado com sucesso!");
