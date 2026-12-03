@@ -3,166 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CINEORA — explore um catálogo de filmes.">
-  <title>CINEORA | Catálogo de filmes</title>
-
+  <meta name="description" content="CINEORA: explore filmes Disney e Pixar.">
+  <title>CINEORA | Filmes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="CINEORA início">CINE<span>ORA</span></a>
 
-<header class="topbar">
-  <a class="brand" href="#" aria-label="CINEORA página inicial">
-    <span class="brand-mark">▶</span>
-    <span>CINE<span>ORA</span></span>
-  </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#inicio" class="nav-link active">Início</a>
+      <a href="#catalogo" class="nav-link">Filmes</a>
+      <a href="#favoritos" class="nav-link">Minha lista</a>
+    </nav>
 
-  <nav class="main-nav" aria-label="Navegação principal">
-    <a class="nav-link active" href="#inicio">Início</a>
-    <a class="nav-link" href="#catalogo">Filmes</a>
-    <a class="nav-link" href="#categorias">Categorias</a>
-    <button class="nav-link" id="showFavorites" type="button">
-      Minha lista <span class="favorite-count" id="favoriteCount">0</span>
+    <form class="search-box" id="searchForm" role="search">
+      <label class="sr-only" for="searchInput">Pesquisar filmes</label>
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Buscar filmes..." autocomplete="off">
+    </form>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+      ☰
     </button>
-  </nav>
+  </header>
 
-  <form class="search-box" id="searchForm" role="search">
-    <span aria-hidden="true">⌕</span>
-    <label class="sr-only" for="searchInput">Pesquisar filmes</label>
-    <input id="searchInput" type="search" placeholder="Pesquisar filmes..." autocomplete="off">
-    <button type="button" id="clearSearch" aria-label="Limpar pesquisa" hidden>×</button>
-  </form>
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
 
-  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-</header>
+      <div class="hero-content">
+        <span class="hero-label">✦ DESTAQUE DA SEMANA</span>
+        <p class="hero-kicker">UMA AVENTURA PELO OCEANO</p>
+        <h1 id="heroTitle">Moana</h1>
+        <p class="hero-description">
+          Uma jovem navegadora parte em uma aventura pelo oceano
+          para salvar seu povo e descobrir seu próprio destino.
+        </p>
 
-<main id="inicio">
+        <div class="hero-meta">
+          <span>2016</span>
+          <span class="meta-dot"></span>
+          <span>Animação</span>
+          <span class="meta-dot"></span>
+          <span>1h 47min</span>
+        </div>
 
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-content">
-      <span class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        DESTAQUE DA SEMANA
-      </span>
-n><i></i>
-        <span>Fantasia</span><i></i>
-        <span>2h 08min</span><i></i>
-        <span class="rating">★ 9,2</span>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroWatch">▶ Assistir agora</button>
+          <button class="btn btn-secondary" id="heroInfo">＋ Mais informações</button>
+        </div>
       </div>
 
-      <div class="hero-actions">
-        <button class="
-      <<p class="hero-kicker">UMA AVENTURA PELO OCEANO</p>
-
-<h1 id="heroTitle">Moana</h1>
-
-<p class="hero-description">
-  Uma jovem aventureira atravessa o oceano em uma missão para salvar seu povo.
-</p>
-
-<div class="hero-meta">
-  <span>2016</span><i></i>
-  <span>Animação</span><i></i>
-  <span>1h 47min</span><i></i>
-  <span class="rating">★ 9,2</span>
-</div>
-
-    <div class="hero-shade"></div>
-    <div class="hero-art" role="img" aria-label="Castelo fantástico iluminado sob uma lua brilhante"></div>
-
-    <div class="hero-pagination">
-      <span class="current"></span><span></span><span></span><span></span>
-    </div>
-  </section>
-
-  <section class="category-section" id="categorias" aria-labelledby="categoryTitle">
-    <div class="section-heading compact-heading">
-      <div>
-        <p class="section-kicker">ENCONTRE SUA PRÓXIMA HISTÓRIA</p>
-        <h2 id="categoryTitle">Explore por categoria</h2>
+      <div class="hero-bottom">
+        <span>CINEORA ORIGINAL EXPERIENCE</span>
+        <span>DISNEY • PIXAR</span>
       </div>
-    </div>
+    </section>
 
-    <div class="category-chips" id="categoryFilters">
-      <button class="chip selected" data-category="Todos" type="button">Todos</button>
-      <button class="chip" data-category="Aventura" type="button">Aventura</button>
-      <button class="chip" data-category="Fantasia" type="button">Fantasia</button>
-      <button class="chip" data-category="Ação" type="button">Ação</button>
-      <button class="chip" data-category="Romance" type="button">Romance</button>
-      <button class="chip" data-category="Ficção científica" type="button">Ficção científica</button>
-      <button class="chip" data-category="Animação" type="button">Animação</button>
-    </div>
-  </section>
-
-  <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
-    <div class="section-heading">
-      <div>
-        <p class="section-kicker">ESCOLHAS PARA VOCÊ</p>
-        <h2 id="catalogTitle">Filmes em alta <span>↗</span></h2>
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">EXPLORE O CATÁLOGO</span>
+          <h2>Filmes para assistir</h2>
+        </div>
+        <span class="movie-count" id="movieCount">18 filmes</span>
       </div>
-      <p class="result-count" id="resultCount" aria-live="polite"></p>
-    </div>
 
-    <div class="movie-grid" id="movieGrid"></div>
-
-    <div class="empty-state" id="emptyState" hidden>
-      <span>⌕</span>
-      <h3>Nenhum filme encontrado</h3>
-      <p>Tente outro nome ou escolha uma categoria diferente.</p>
-      <button class="text-btn" id="resetFilters" type="button">Limpar filtros</button>
-    </div>
-  </section>
-
-  <section class="catalog-section favorites-section" id="favoritesSection" hidden aria-labelledby="favoritesTitle">
-    <div class="section-heading">
-      <div>
-        <p class="section-kicker">GUARDADOS POR VOCÊ</p>
-        <h2 id="favoritesTitle">Minha lista <span>♡</span></h2>
+      <div class="filter-list" id="filterList" aria-label="Filtrar por categoria">
+        <button class="filter-chip active" data-category="Todos">Todos</button>
+        <button class="filter-chip" data-category="Animação">Animação</button>
+        <button class="filter-chip" data-category="Aventura">Aventura</button>
+        <button class="filter-chip" data-category="Fantasia">Fantasia</button>
+        <button class="filter-chip" data-category="Ação">Ação</button>
+        <button class="filter-chip" data-category="Romance">Romance</button>
+        <button class="filter-chip" data-category="Comédia">Comédia</button>
       </div>
+
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+      <p class="empty-message" id="emptyMessage" hidden>Nenhum filme encontrado.</p>
+    </section>
+
+    <section class="catalog-section favorites-section" id="favoritos">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">SEUS ESCOLHIDOS</span>
+          <h2>Minha lista <span class="heart-heading">♥</span></h2>
+        </div>
+      </div>
+
+      <div class="movie-grid" id="favoritesGrid"></div>
+      <p class="empty-message" id="favoritesEmpty">
+        Você ainda não adicionou filmes aos favoritos.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#inicio">CINE<span>ORA</span></a>
+    <p>Um universo de histórias para descobrir.</p>
+    <small>Projeto escolar desenvolvido com HTML, CSS e JavaScript.</small>
+  </footer>
+
+  <dialog class="movie-dialog" id="movieDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Fechar">×</button>
+    <div class="dialog-art" id="dialogArt">
+      <span id="dialogSymbol"></span>
     </div>
-
-    <div class="movie-grid" id="favoritesGrid"></div>
-    <p class="favorites-empty" id="favoritesEmpty">
-      Sua lista está vazia. Toque no coração de um filme para guardá-lo aqui.
-    </p>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <a class="brand footer-brand" href="#inicio">
-    <span class="brand-mark">▶</span>
-    <span>CINE<span>ORA</span></span>
-  </a>
-  <p>Um universo de histórias espera por você.</p>
-  <small>Projeto escolar de Desenvolvimento Web • 2026</small>
-</footer>
-
-<dialog class="movie-dialog" id="movieDialog" aria-labelledby="dialogTitle">
-  <button class="dialog-close" id="closeDialog" type="button" aria-label="Fechar">×</button>
-
-  <div class="dialog-art" id="dialogArt"></div>
-
-  <div class="dialog-content">
-    <p class="section-kicker" id="dialogCategory">FILME</p>
-    <h2 id="dialogTitle"></h2>
-    <div class="dialog-meta" id="dialogMeta"></div>
-    <p id="dialogDescription"></p>
-
-    <button class="primary-btn dialog-action" id="dialogFavorite" type="button">
-      ♡ Adicionar à minha lista
-    </button>
-
-    <p class="demo-note">
-      Prévia demonstrativa para fins escolares. Nenhum filme é reproduzido neste catálogo.
-    </p>
-  </div>
-</dialog>
-
+    <div class="dialog-content">
+      <span class="dialog-tag" id="dialogTag"></span>
+      <h2 id="dialogTitle"></h2>
+      <div class="dialog-meta" id="dialogMeta"></div>
+      <p id="dialogDescription"></p>
+      <button class="btn btn-primary" id="dialogFavorite">＋ Adicionar à minha lista</button>
+    </div>
+  </dialog>
 </body>
 </html>
