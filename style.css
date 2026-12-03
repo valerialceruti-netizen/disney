@@ -179,72 +179,73 @@ header {
 }
 
 /* ========================================
-   BANNER PRINCIPAL — HOMEM-ARANHA
+   BANNER PRINCIPAL
 ======================================== */
 
 .hero {
     position: relative;
-    min-height: 520px;
+    min-height: 480px;
     display: flex;
     align-items: center;
     padding: 65px 7%;
     overflow: hidden;
-
     background:
-        linear-gradient(
-            90deg,
-            rgba(5, 8, 20, 0.92) 0%,
-            rgba(5, 8, 20, 0.55) 48%,
-            rgba(5, 8, 20, 0.05) 100%
-        ),
-        linear-gradient(
-            0deg,
-            var(--background) 0%,
-            transparent 35%
-        ),
-        url("https://image.tmdb.org/t/p/original/1Rr5SrvHxMXHu5RjKpaMba8VTzi.jpg")
-        center 35% / cover no-repeat;
+        linear-gradient(90deg, rgba(8, 11, 24, 0.98) 0%, rgba(8, 11, 24, 0.75) 43%, rgba(8, 11, 24, 0.08) 100%),
+        linear-gradient(0deg, var(--background) 0%, transparent 35%),
+        url("https://image.tmdb.org/t/p/original/1Rr5SrvHxMXHu5RjKpaMba8VTzi.jpg") center 35% / cover no-repeat;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 550px;
+    max-width: 520px;
 }
 
-/* Remove a etiqueta acima do título */
-.hero-tag {
-    display: none;
-}
-
-/* TÍTULO */
-.hero h1 {
+.hero-tag,
+.hero-label {
+    display: inline-block;
     margin-bottom: 18px;
+    padding: 7px 13px;
+    color: #fff;
+    background: rgba(119, 101, 255, 0.25);
+    border: 1px solid rgba(169, 157, 255, 0.45);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-kicker {
+    margin-bottom: 12px;
+    color: var(--primary-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-bottom: 15px;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(48px, 7vw, 82px);
+    font-size: clamp(42px, 6vw, 72px);
     line-height: 0.98;
     font-weight: 800;
-    letter-spacing: -2px;
-    color: #ffffff;
-    text-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.8),
-        0 0 25px rgba(230, 36, 41, 0.35);
 }
 
-/* DESCRIÇÃO */
 .hero p {
     max-width: 470px;
-    margin-bottom: 27px;
-    color: #f1f1f5;
-    font-size: 16px;
+    margin-bottom: 25px;
+    color: #d0d2df;
+    font-size: 15px;
     line-height: 1.7;
 }
 
-/* BOTÕES */
-.hero-buttons {
+.hero-buttons,
+.hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
 }
 
 .btn-primary,
@@ -253,37 +254,33 @@ header {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    min-height: 48px;
-    padding: 0 25px;
+    min-height: 45px;
+    padding: 0 22px;
+    border: 0;
     border-radius: 8px;
     font-weight: 800;
-    transition: 0.25s ease;
+    transition: 0.2s ease;
 }
 
 .btn-primary {
     color: #fff;
-    background: #e62429;
-    border: 1px solid #ff4146;
-    box-shadow: 0 4px 18px rgba(230, 36, 41, 0.35);
+    background: var(--primary);
 }
 
 .btn-primary:hover {
-    background: #b8141b;
-    transform: translateY(-3px);
+    background: #6551f0;
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
     color: #fff;
-    background: rgba(20, 55, 110, 0.8);
-    border: 1px solid rgba(100, 160, 255, 0.6);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .btn-secondary:hover {
-    background: #174a91;
-    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.23);
 }
-
- 
 
 /* ========================================
    CONTEÚDO E TÍTULOS
@@ -329,12 +326,13 @@ main {
 ======================================== */
 
 .category-filters,
-.filters {
+.filters,
+.filter-list {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 0 0 40px;
+    margin: 0 0 25px;
 }
 
 .filter-chip {
@@ -386,8 +384,7 @@ main {
     border-radius: 12px;
 }
 
-/* A IMAGEM FICA NA CAMADA DE TRÁS DO TEXTO,
-   MAS NÃO USA Z-INDEX NEGATIVO. */
+/* A IMAGEM FICA NA CAMADA DE TRÁS DO TEXTO */
 
 .poster-image {
     position: absolute;
@@ -655,6 +652,20 @@ footer strong {
         display: block;
     }
 
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 18px 5%;
+        background: #11162a;
+        border-bottom: 1px solid var(--border);
+    }
+
     .movie-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -683,6 +694,10 @@ footer strong {
 
     .search-box input {
         font-size: 11px;
+    }
+
+    .nav-links.open {
+        top: 68px;
     }
 
     .mobile-menu {
