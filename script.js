@@ -12,7 +12,7 @@ const movies = [
         category: "Animação",
         studio: "Disney",
         symbol: "🌊",
-        poster: "https://image.tmdb.org/t/p/w500/4JeejGugonLovaghy5Rj8Z8tFQ4.jpg",
+        poster: "https://artofthemovies.co.uk/cdn/shop/files/IMG_0403-1_47361b2e-424f-436d-8b34-3fae440489c6.jpg?v=1684515925",
         description: "Uma jovem aventureira parte em uma jornada pelo oceano para salvar seu povo."
     },
     {
@@ -32,7 +32,7 @@ const movies = [
         category: "Fantasia",
         studio: "Disney",
         symbol: "🦋",
-        poster: "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8NOTSSs9-8t.jpg",
+        poster: "https://image.tmdb.org/t/p/w440_and_h660_face/A6pILOKgedSYHSTL2fcm5X0I4a.jpg",
         description: "A família Madrigal vive em uma casa mágica, mas Mirabel precisa descobrir como salvar esse encanto."
     },
     {
