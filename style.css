@@ -771,3 +771,9 @@ footer strong {
         font-size: 11px;
     }
 }
+/* Fonte do título Homem-Aranha */
+#heroTitle {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
